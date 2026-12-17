@@ -1,275 +1,801 @@
+<!DOCTYPE html><html lang="zh-CN"><head hexo-theme="https://github.com/volantis-x/hexo-theme-volantis/#6.8.3"><meta name="generator" content="onenote"><meta name="Volantis" content="6.8.3"><meta charset="utf-8"><meta name="robots" content="index,follow, max-image-preview:large"><link rel="canonical" href="https://blog.afreto.top/2019/06/26/vim-%E7%9C%9F%E7%9A%84%E6%98%AF%E5%A4%AA%E5%A5%BD%E7%94%A8%E4%BA%86/"><meta name="renderer" content="webkit"><meta name="force-rendering" content="webkit"><meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1"><meta name="HandheldFriendly" content="True"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5"><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"><meta content="telephone=no" name="format-detection"><meta name="theme-color" content="#f4f4f4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)"><link rel="shortcut icon" type="image/png" href="/img/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/img/favicon.png"><title>vim handbook - Afreto&#39;s blog</title><meta name="description" content="差那么点意思啊"><meta property="og:title" content="vim handbook - Afreto&#39;s blog"><meta property="og:description" content="差那么点意思啊"><meta property="og:url" content="https://blog.afreto.top/2019/06/26/vim-%E7%9C%9F%E7%9A%84%E6%98%AF%E5%A4%AA%E5%A5%BD%E7%94%A8%E4%BA%86/"><meta property="og:site_name" content="Afreto&#39;s blog"><meta property="og:type" content="website"><meta property="og:image" content="https://github.com/afret0.png"><style>#safearea{display:none}:root{--blur-px:12px;--blur-bg:var(--bg-a50);--blur-sat:300%}:root{--hue:166.53846153846155deg;--sat:67.24137931034481%;--light:54.509803921568626%;--alpha:1;--theme:hsla(var(--hue) var(--sat) var(--light) / 1);--theme-a10:hsla(var(--hue) var(--sat) var(--light) / 0.1);--theme-a20:hsla(var(--hue) var(--sat) var(--light) / 0.2);--theme-a30:hsla(var(--hue) var(--sat) var(--light) / 0.3);--theme-a50:hsla(var(--hue) var(--sat) var(--light) / 0.5);--theme-a90:hsla(var(--hue) var(--sat) var(--light) / 0.9);--accent:#ff5722;--link:hsla(206.47058823529412deg 84.29752066115704% 52.54901960784314% / 1);--link-a20:hsla(206.47058823529412deg 84.29752066115704% 52.54901960784314% / 0.2);--background:hsla(210deg 20% 98% / 1);--card:#fff;--bg-a20:hsla(210deg 0% 100% / 0.2);--bg-a50:hsla(210deg 0% 100% / 0.5);--bg-a60:hsla(210deg 0% 100% / 0.6);--bg-a75:hsla(210deg 0% 100% / 0.75);--bg-a100:hsla(210deg 0% 100% / 1);--text:hsla(210deg 0% 0% / 1);--text-reverse:hsla(210deg 0% 100% / 1);--text-p1:hsla(210deg 0% 0% / 0.8);--text-p2:hsla(210deg 0% 0% / 0.7);--text-p3:hsla(210deg 0% 0% / 0.5);--text-p4:hsla(210deg 0% 0% / 0.4);--text-meta:hsla(210deg 0% 0% / 0.2);--text-code:hsla(210deg 0% 0% / 0.9);--text-a10:hsla(210deg 0% 0% / 0.1);--text-a20:hsla(210deg 0% 0% / 0.2);--block:hsla(210deg 50% 12% / 0.04);--block-border:hsla(210deg 50% 12% / 0.06)}@media (prefers-color-scheme:dark){:root{--background:hsla(210deg 8% 12% / 1);--card:hsla(210deg 10% 24% / 1);--bg-a20:hsla(210deg 0% 0% / 0.2);--bg-a50:hsla(210deg 0% 0% / 0.5);--bg-a60:hsla(210deg 0% 0% / 0.6);--bg-a75:hsla(210deg 0% 0% / 0.75);--bg-a100:hsla(210deg 0% 0% / 1);--text:hsla(210deg 0% 100% / 1);--text-reverse:hsla(210deg 0% 0% / 1);--text-p1:hsla(210deg 0% 100% / 0.8);--text-p2:hsla(210deg 0% 100% / 0.7);--text-p3:hsla(210deg 0% 100% / 0.5);--text-p4:hsla(210deg 0% 100% / 0.4);--text-meta:hsla(210deg 0% 100% / 0.2);--text-code:hsla(210deg 0% 100% / 0.9);--text-a10:hsla(210deg 0% 100% / 0.1);--text-a20:hsla(210deg 0% 100% / 0.2);--block:hsla(210deg 24% 72% / 0.08);--block-border:hsla(210deg 24% 72% / 0.12);--text-code:hsla(20 75 60 / 1)}}@media screen and (prefers-color-scheme:dark) and (max-width:667px){:root{--background:#000}}:root[color-scheme="light"]{--background:hsla(210deg 20% 98% / 1);--card:#fff;--bg-a20:hsla(210deg 0% 100% / 0.2);--bg-a50:hsla(210deg 0% 100% / 0.5);--bg-a60:hsla(210deg 0% 100% / 0.6);--bg-a75:hsla(210deg 0% 100% / 0.75);--bg-a100:hsla(210deg 0% 100% / 1);--text:hsla(210deg 0% 0% / 1);--text-reverse:hsla(210deg 0% 100% / 1);--text-p1:hsla(210deg 0% 0% / 0.8);--text-p2:hsla(210deg 0% 0% / 0.7);--text-p3:hsla(210deg 0% 0% / 0.5);--text-p4:hsla(210deg 0% 0% / 0.4);--text-meta:hsla(210deg 0% 0% / 0.2);--text-code:hsla(210deg 0% 0% / 0.9);--text-a10:hsla(210deg 0% 0% / 0.1);--text-a20:hsla(210deg 0% 0% / 0.2);--block:hsla(210deg 50% 12% / 0.04);--block-border:hsla(210deg 50% 12% / 0.06)}:root[color-scheme="dark"]{--background:hsla(210deg 8% 12% / 1);--card:hsla(210deg 10% 24% / 1);--bg-a20:hsla(210deg 0% 0% / 0.2);--bg-a50:hsla(210deg 0% 0% / 0.5);--bg-a60:hsla(210deg 0% 0% / 0.6);--bg-a75:hsla(210deg 0% 0% / 0.75);--bg-a100:hsla(210deg 0% 0% / 1);--text:hsla(210deg 0% 100% / 1);--text-reverse:hsla(210deg 0% 0% / 1);--text-p1:hsla(210deg 0% 100% / 0.8);--text-p2:hsla(210deg 0% 100% / 0.7);--text-p3:hsla(210deg 0% 100% / 0.5);--text-p4:hsla(210deg 0% 100% / 0.4);--text-meta:hsla(210deg 0% 100% / 0.2);--text-code:hsla(210deg 0% 100% / 0.9);--text-a10:hsla(210deg 0% 100% / 0.1);--text-a20:hsla(210deg 0% 100% / 0.2);--block:hsla(210deg 24% 72% / 0.08);--block-border:hsla(210deg 24% 72% / 0.12);--text-code:hsla(20 75 60 / 1)}@media screen and (max-width:667px){:root[color-scheme="dark"]{--background:#000}}:root{--color-site-body:#f4f4f4;--color-site-bg:#f4f4f4;--color-site-inner:#fff;--color-site-footer:#666;--color-card:#fff;--color-text:#444;--color-block:#f6f6f6;--color-inlinecode:#c74f00;--color-codeblock:#fff7ea;--color-h1:#3a3a3a;--color-h2:#3a3a3a;--color-h3:#333;--color-h4:#444;--color-h5:#555;--color-h6:#666;--color-p:#444;--color-list:#666;--color-list-hl:#30ad91;--color-meta:#888;--color-read-bkg:#e0d8c8;--color-read-post:#f8f1e2;--color-copyright-bkg:#f5f5f5;--link-color:#00323c;--color-text-a10:rgba(68,68,68,0.1);--color-text-a50:rgba(68,68,68,0.5);--color-text-a60:rgba(68,68,68,0.6);--color-text-a70:rgba(68,68,68,0.7);--color-text-a80:rgba(68,68,68,0.8);--color-text-a85:rgba(68,68,68,0.85);--color-text-a90:rgba(68,68,68,0.9);--color-card-a50:rgba(255,255,255,0.5);--color-card-a60:rgba(255,255,255,0.6);--color-card-a70:rgba(255,255,255,0.7);--color-card-a80:rgba(255,255,255,0.8);--color-card-a90:rgba(255,255,255,0.9);--color-card-darken2:#fafafa;--color-card-lighten5:#fff;--color-p-a20:rgba(68,68,68,0.2);--color-p-a70:rgba(68,68,68,0.7);--color-p-a75:rgba(68,68,68,0.75);--color-block-lighten3:#fefefe;--color-block-darken2:#f1f1f1;--color-mix60-p-card:#8e8e8e;--color-codeblock-darken6:#ffebcb;--color-mix75-theme-text:#3eb399;--color-mix90-block-text:#e4e4e4}:root{text-autospace:normal}*{box-sizing:border-box;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;outline:none;margin:0;padding:0}*::-webkit-scrollbar{height:4px;width:4px}*::-webkit-scrollbar-track-piece{background:transparent}*::-webkit-scrollbar-thumb{background:var(--theme);cursor:pointer;border-radius:2px;-webkit-border-radius:2px}*::-webkit-scrollbar-thumb:hover{background:var(--accent)}html{color:var(--color-text);width:100%;height:100%;font-family:UbuntuMono,"Varela Round","PingFang SC","Microsoft YaHei",Helvetica,Arial,Menlo,Monaco,monospace,sans-serif;font-size:16px}html >::-webkit-scrollbar{height:4px;width:4px}html >::-webkit-scrollbar-track-piece{background:transparent}html >::-webkit-scrollbar-thumb{background:var(--theme);cursor:pointer;border-radius:2px;-webkit-border-radius:2px}html >::-webkit-scrollbar-thumb:hover{background:var(--accent)}body{background-color:var(--color-site-body);text-rendering:optimizelegibility;-webkit-tap-highlight-color:rgba(0,0,0,0);line-height:1.6;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}body.modal-active{overflow:hidden}@media screen and (max-width:680px){body.modal-active{position:fixed;top:0;right:0;bottom:0;left:0}}a{color:var(--link);cursor:pointer;text-decoration:none;transition:all .28s ease;-webkit-transition:all .28s ease;-khtml-transition:all .28s ease;-moz-transition:all .28s ease;-o-transition:all .28s ease;-ms-transition:all .28s ease}a:hover{color:var(--accent)}a:active,a:hover{outline:0}ul,ol{padding-left:0}ul li,ol li{list-style:none}header{display:-webkit-box;display:-moz-box;display:block}img{border:0;background:none;max-width:100%}svg:not(:root){overflow:hidden}hr{-moz-box-sizing:content-box;box-sizing:content-box;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;height:0;border:0;border-radius:1px;-webkit-border-radius:1px;border-bottom:1px solid rgba(68,68,68,0.1)}button,input{color:inherit;font:inherit;margin:0;background:none;border:none}button{overflow:visible;text-transform:none;-webkit-appearance:button;cursor:pointer}@supports (backdrop-filter:blur(20px)){.blur{background:var(--color-card-a90) !important;backdrop-filter:saturate(200%) blur(20px)}}.shadow{box-shadow:0 1px 2px 0 rgba(0,0,0,0.1);-webkit-box-shadow:0 1px 2px 0 rgba(0,0,0,0.1)}.shadow.floatable{transition:all .28s ease;-webkit-transition:all .28s ease;-khtml-transition:all .28s ease;-moz-transition:all .28s ease;-o-transition:all .28s ease;-ms-transition:all .28s ease}.shadow.floatable:hover{box-shadow:0 2px 4px 0 rgba(0,0,0,0.1),0 4px 8px 0 rgba(0,0,0,0.1),0 8px 16px 0 rgba(0,0,0,0.1);-webkit-box-shadow:0 2px 4px 0 rgba(0,0,0,0.1),0 4px 8px 0 rgba(0,0,0,0.1),0 8px 16px 0 rgba(0,0,0,0.1)}#l_cover{min-height:64px}.cover-wrapper{top:0;left:0;max-width:100%;height:100vh;display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;display:flex;flex-wrap:nowrap;-webkit-flex-wrap:nowrap;-khtml-flex-wrap:nowrap;-moz-flex-wrap:nowrap;-o-flex-wrap:nowrap;-ms-flex-wrap:nowrap;-webkit-box-direction:normal;-moz-box-direction:normal;-webkit-box-orient:vertical;-moz-box-orient:vertical;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;align-items:center;align-self:center;align-content:center;color:var(--color-site-inner);padding:0 16px;user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;position:relative;overflow:hidden;margin-bottom:-100px}.cover-wrapper .cover-bg{position:absolute;width:100%;height:100%;background-position:center;background-size:cover;-webkit-background-size:cover;-moz-background-size:cover}.cover-wrapper .cover-bg.lazyload:not(.loaded){opacity:0;-webkit-opacity:0;-moz-opacity:0}.cover-wrapper .cover-bg.lazyload.loaded{animation-delay:0s;animation-duration:.5s;animation-fill-mode:forwards;animation-timing-function:ease-out;animation-name:fadeIn}@-moz-keyframes fadeIn{0%{opacity:0;-webkit-opacity:0;-moz-opacity:0;filter:blur(12px);transform:scale(1.02);-webkit-transform:scale(1.02);-khtml-transform:scale(1.02);-moz-transform:scale(1.02);-o-transform:scale(1.02);-ms-transform:scale(1.02)}100%{opacity:1;-webkit-opacity:1;-moz-opacity:1}}@-webkit-keyframes fadeIn{0%{opacity:0;-webkit-opacity:0;-moz-opacity:0;filter:blur(12px);transform:scale(1.02);-webkit-transform:scale(1.02);-khtml-transform:scale(1.02);-moz-transform:scale(1.02);-o-transform:scale(1.02);-ms-transform:scale(1.02)}100%{opacity:1;-webkit-opacity:1;-moz-opacity:1}}@-o-keyframes fadeIn{0%{opacity:0;-webkit-opacity:0;-moz-opacity:0;filter:blur(12px);transform:scale(1.02);-webkit-transform:scale(1.02);-khtml-transform:scale(1.02);-moz-transform:scale(1.02);-o-transform:scale(1.02);-ms-transform:scale(1.02)}100%{opacity:1;-webkit-opacity:1;-moz-opacity:1}}@keyframes fadeIn{0%{opacity:0;-webkit-opacity:0;-moz-opacity:0;filter:blur(12px);transform:scale(1.02);-webkit-transform:scale(1.02);-khtml-transform:scale(1.02);-moz-transform:scale(1.02);-o-transform:scale(1.02);-ms-transform:scale(1.02)}100%{opacity:1;-webkit-opacity:1;-moz-opacity:1}}.cover-wrapper .cover-body{z-index:1;position:relative;width:100%;height:100%}.cover-wrapper#full{height:calc(100vh + 100px);padding-bottom:100px}.cover-wrapper#half{max-height:640px;min-height:400px;height:calc(36vh - 64px + 200px)}.cover-wrapper #scroll-down{width:100%;height:64px;position:absolute;bottom:100px;text-align:center;cursor:pointer}.cover-wrapper #scroll-down .scroll-down-effects{color:#fff;font-size:24px;line-height:64px;position:absolute;width:24px;left:calc(50% - 12px);text-shadow:0 1px 2px rgba(0,0,0,0.1);animation:scroll-down-effect 1.5s infinite;-webkit-animation:scroll-down-effect 1.5s infinite;-khtml-animation:scroll-down-effect 1.5s infinite;-moz-animation:scroll-down-effect 1.5s infinite;-o-animation:scroll-down-effect 1.5s infinite;-ms-animation:scroll-down-effect 1.5s infinite}@-moz-keyframes scroll-down-effect{0%{top:0;opacity:1;-webkit-opacity:1;-moz-opacity:1}50%{top:-16px;opacity:.4;-webkit-opacity:.4;-moz-opacity:.4}100%{top:0;opacity:1;-webkit-opacity:1;-moz-opacity:1}}@-webkit-keyframes scroll-down-effect{0%{top:0;opacity:1;-webkit-opacity:1;-moz-opacity:1}50%{top:-16px;opacity:.4;-webkit-opacity:.4;-moz-opacity:.4}100%{top:0;opacity:1;-webkit-opacity:1;-moz-opacity:1}}@-o-keyframes scroll-down-effect{0%{top:0;opacity:1;-webkit-opacity:1;-moz-opacity:1}50%{top:-16px;opacity:.4;-webkit-opacity:.4;-moz-opacity:.4}100%{top:0;opacity:1;-webkit-opacity:1;-moz-opacity:1}}@keyframes scroll-down-effect{0%{top:0;opacity:1;-webkit-opacity:1;-moz-opacity:1}50%{top:-16px;opacity:.4;-webkit-opacity:.4;-moz-opacity:.4}100%{top:0;opacity:1;-webkit-opacity:1;-moz-opacity:1}}.cover-wrapper .cover-body{margin-top:64px;margin-bottom:100px}.cover-wrapper .cover-body,.cover-wrapper .cover-body .top,.cover-wrapper .cover-body .bottom{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;display:flex;-webkit-box-direction:normal;-moz-box-direction:normal;-webkit-box-orient:vertical;-moz-box-orient:vertical;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;align-items:center;justify-content:center;-webkit-justify-content:center;-khtml-justify-content:center;-moz-justify-content:center;-o-justify-content:center;-ms-justify-content:center;max-width:100%}.cover-wrapper .cover-body .bottom{margin-top:32px}.cover-wrapper .cover-body .title{font-family:"Varela Round","PingFang SC","Microsoft YaHei",Helvetica,Arial,Helvetica,monospace;font-size:3.125rem;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,0.1)}.cover-wrapper .cover-body .subtitle{font-size:20px}.cover-wrapper .cover-body .logo{max-height:120px;max-width:calc(100% - 4 * 16px)}@media screen and (min-height:1024px){.cover-wrapper .cover-body .title{font-size:3rem}.cover-wrapper .cover-body .subtitle{font-size:1.05rem}.cover-wrapper .cover-body .logo{max-height:150px}}.cover-wrapper .cover-body .m_search{position:relative;max-width:calc(100% - 16px);width:320px;vertical-align:middle}.cover-wrapper .cover-body .m_search .form{position:relative;display:-webkit-box;display:-moz-box;display:block;width:100%}.cover-wrapper .cover-body .m_search .icon,.cover-wrapper .cover-body .m_search .input{transition:all .28s ease;-webkit-transition:all .28s ease;-khtml-transition:all .28s ease;-moz-transition:all .28s ease;-o-transition:all .28s ease;-ms-transition:all .28s ease}.cover-wrapper .cover-body .m_search .icon{position:absolute;display:-webkit-box;display:-moz-box;display:block;line-height:2.5rem;width:32px;top:0;left:5px;color:var(--color-p-a75)}.cover-wrapper .cover-body .m_search .input{display:-webkit-box;display:-moz-box;display:block;height:2.5rem;width:100%;box-shadow:none;-webkit-box-shadow:none;box-sizing:border-box;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;font-size:.875rem;-webkit-appearance:none;padding-left:36px;border-radius:1.4rem;-webkit-border-radius:1.4rem;background:var(--color-card-a60);backdrop-filter:blur(10px);border:none;color:var(--color-text)}@media screen and (max-width:500px){.cover-wrapper .cover-body .m_search .input{padding-left:36px}}.cover-wrapper .cover-body .m_search .input:hover{background:var(--color-card-a80)}.cover-wrapper .cover-body .m_search .input:focus{background:var(--color-card)}.cover-wrapper .list-h{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;display:flex;-webkit-box-direction:normal;-moz-box-direction:normal;-webkit-box-orient:horizontal;-moz-box-orient:horizontal;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;flex-wrap:wrap;-webkit-flex-wrap:wrap;-khtml-flex-wrap:wrap;-moz-flex-wrap:wrap;-o-flex-wrap:wrap;-ms-flex-wrap:wrap;align-items:stretch;border-radius:4px;-webkit-border-radius:4px;user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none}.cover-wrapper .list-h a{-webkit-box-flex:1;-moz-box-flex:1;-webkit-flex:1 0;-ms-flex:1 0;flex:1 0;display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;display:flex;font-weight:600}.cover-wrapper .list-h a img{display:-webkit-box;display:-moz-box;display:block;border-radius:2px;-webkit-border-radius:2px;margin:4px;min-width:40px;max-width:44px}@media screen and (max-width:768px){.cover-wrapper .list-h a img{min-width:36px;max-width:40px}}@media screen and (max-width:500px){.cover-wrapper .list-h a img{margin:2px 4px;min-width:32px;max-width:36px}}@media screen and (max-width:375px){.cover-wrapper .list-h a img{min-width:28px;max-width:32px}}.cover-wrapper{max-width:100%}.cover-wrapper.search .bottom .menu{margin-top:16px}.cover-wrapper.search .bottom .menu .list-h a{white-space:nowrap;-webkit-box-direction:normal;-moz-box-direction:normal;-webkit-box-orient:horizontal;-moz-box-orient:horizontal;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;align-items:baseline;padding:2px;margin:4px;color:var(--color-site-inner);opacity:.75;-webkit-opacity:.75;-moz-opacity:.75;text-shadow:0 1px 2px rgba(0,0,0,0.05);border-bottom:2px solid transparent}.cover-wrapper.search .bottom .menu .list-h a i{margin-right:4px}.cover-wrapper.search .bottom .menu .list-h a p{font-size:.9375rem}.cover-wrapper.search .bottom .menu .list-h a:hover,.cover-wrapper.search .bottom .menu .list-h a.active,.cover-wrapper.search .bottom .menu .list-h a:active{opacity:1;-webkit-opacity:1;-moz-opacity:1;border-bottom:2px solid var(--color-site-inner)}.cover-wrapper.dock .menu,.cover-wrapper.featured .menu,.cover-wrapper.focus .menu{border-radius:6px;-webkit-border-radius:6px}.cover-wrapper.dock .menu .list-h a,.cover-wrapper.featured .menu .list-h a,.cover-wrapper.focus .menu .list-h a{-webkit-box-direction:normal;-moz-box-direction:normal;-webkit-box-orient:vertical;-moz-box-orient:vertical;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;align-items:center;padding:12px;line-height:24px;border-radius:4px;-webkit-border-radius:4px;border-bottom:none;text-align:center;align-content:flex-end;color:var(--color-text-a70);font-size:1.5rem}@media screen and (max-width:500px){.cover-wrapper.dock .menu .list-h a,.cover-wrapper.featured .menu .list-h a,.cover-wrapper.focus .menu .list-h a{padding:12px 8px}}.cover-wrapper.dock .menu .list-h a i,.cover-wrapper.featured .menu .list-h a i,.cover-wrapper.focus .menu .list-h a i{margin:8px}.cover-wrapper.dock .menu .list-h a p,.cover-wrapper.featured .menu .list-h a p,.cover-wrapper.focus .menu .list-h a p{font-size:.875rem}.cover-wrapper.dock .menu .list-h a.active,.cover-wrapper.featured .menu .list-h a.active,.cover-wrapper.focus .menu .list-h a.active{background:var(--color-card);backdrop-filter:none}.cover-wrapper.dock .menu .list-h a.active i,.cover-wrapper.featured .menu .list-h a.active i,.cover-wrapper.focus .menu .list-h a.active i,.cover-wrapper.dock .menu .list-h a.active i+p,.cover-wrapper.featured .menu .list-h a.active i+p,.cover-wrapper.focus .menu .list-h a.active i+p{color:var(--theme)}.cover-wrapper.dock .menu .list-h a.active img+p,.cover-wrapper.featured .menu .list-h a.active img+p,.cover-wrapper.focus .menu .list-h a.active img+p{color:var(--color-text)}.cover-wrapper.dock .menu .list-h a:hover,.cover-wrapper.featured .menu .list-h a:hover,.cover-wrapper.focus .menu .list-h a:hover{background:var(--color-card)}.cover-wrapper.dock .top{margin-bottom:48px}.cover-wrapper.dock .menu{background:var(--color-card-a50);position:absolute;bottom:0;max-width:100%}.cover-wrapper.dock .menu .list-h{flex-wrap:nowrap;-webkit-flex-wrap:nowrap;-khtml-flex-wrap:nowrap;-moz-flex-wrap:nowrap;-o-flex-wrap:nowrap;-ms-flex-wrap:nowrap;margin:4px}.cover-wrapper.dock .menu .list-h a+a{margin-left:4px}@media screen and (max-width:500px){.cover-wrapper.dock .menu .list-h{overflow-x:scroll}.cover-wrapper.dock .menu .list-h::-webkit-scrollbar{height:0;width:0}.cover-wrapper.dock .menu .list-h::-webkit-scrollbar-track-piece{background:transparent}.cover-wrapper.dock .menu .list-h::-webkit-scrollbar-thumb{background:var(--theme);cursor:pointer;border-radius:0;-webkit-border-radius:0}.cover-wrapper.dock .menu .list-h::-webkit-scrollbar-thumb:hover{background:var(--accent)}}@supports (backdrop-filter:blur(20px)){.cover-wrapper.dock .menu{background:var(--color-card-a50);backdrop-filter:saturate(200%) blur(20px)}}@media (prefers-color-scheme:dark){:root{--color-mode:'dark'}:root:not([color-scheme]){--color-site-body:#121212;--color-read-bkg:#1f1f1f;--color-read-post:#262626;--color-site-bg:#1f1f1f;--color-site-inner:rgba(238,238,238,0.871);--color-site-footer:rgba(170,170,170,0.871);--color-card:#262626;--color-text:rgba(238,238,238,0.871);--color-block:#434343;--color-codeblock:#1f1f1f;--color-inlinecode:#d56d28;--color-h1:rgba(255,255,255,0.871);--color-h2:rgba(255,255,255,0.871);--color-h3:rgba(255,255,255,0.6);--color-h4:rgba(255,255,255,0.6);--color-h5:rgba(255,255,255,0.6);--color-h6:rgba(255,255,255,0.6);--color-p:rgba(217,217,217,0.871);--color-list:rgba(217,217,217,0.871);--color-list-hl:#63e0c4;--color-meta:rgba(191,191,191,0.871);--color-link:rgba(191,191,191,0.871);--color-copyright-bkg:#21252b;--link-color:#e4e4e4;--color-text-a10:rgba(238,238,238,0.1);--color-text-a50:rgba(238,238,238,0.5);--color-text-a60:rgba(238,238,238,0.6);--color-text-a70:rgba(238,238,238,0.7);--color-text-a80:rgba(238,238,238,0.8);--color-text-a85:rgba(238,238,238,0.85);--color-text-a90:rgba(238,238,238,0.9);--color-card-a50:rgba(38,38,38,0.5);--color-card-a60:rgba(38,38,38,0.6);--color-card-a70:rgba(38,38,38,0.7);--color-card-a80:rgba(38,38,38,0.8);--color-card-a90:rgba(38,38,38,0.9);--color-card-darken2:#212121;--color-card-lighten5:#333;--color-p-a20:rgba(217,217,217,0.2);--color-p-a70:rgba(217,217,217,0.7);--color-p-a75:rgba(217,217,217,0.75);--color-block-lighten3:#4b4b4b;--color-block-darken2:#3e3e3e;--color-mix60-p-card:rgba(133,133,133,0.922);--color-codeblock-darken6:#101010;--color-mix75-theme-text:rgba(97,221,193,0.968);--color-mix90-block-text:rgba(80,80,80,0.987)}:root:not([color-scheme]) img{filter:brightness(70%) !important}:root:not([color-scheme]) .blur{background:rgba(31,31,31,0.9) !important}:root:not([color-scheme]) .white-box.blur{background:rgba(38,38,38,0.9) !important}:root:not([color-scheme]) .nav-main .u-search-input{background:var(--color-card) !important}:root:not([color-scheme]) #l_main .article .prev-next>a{background:var(--color-block) !important}:root:not([color-scheme]) #l_main .article .prev-next>a:hover{background:var(--color-site-bg) !important}:root:not([color-scheme]) .article blockquote{background:var(--color-block) !important}:root:not([color-scheme]) .article-title a{color:var(--color-h1) !important}:root:not([color-scheme]) #u-search .modal,:root:not([color-scheme]) #u-search .modal-header,:root:not([color-scheme]) #u-search .modal-body{background:var(--color-card) !important}:root:not([color-scheme]) #u-search .modal-body .modal-results .result:hover{background:var(--color-block) !important}:root:not([color-scheme]) .u-search-input:hover{background:var(--color-block) !important}:root:not([color-scheme]) .u-search-input:focus{background:var(--color-site-body) !important}}[color-scheme='dark']{--color-site-body:#121212;--color-read-bkg:#1f1f1f;--color-read-post:#262626;--color-site-bg:#1f1f1f;--color-site-inner:rgba(238,238,238,0.871);--color-site-footer:rgba(170,170,170,0.871);--color-card:#262626;--color-text:rgba(238,238,238,0.871);--color-block:#434343;--color-codeblock:#1f1f1f;--color-inlinecode:#d56d28;--color-h1:rgba(255,255,255,0.871);--color-h2:rgba(255,255,255,0.871);--color-h3:rgba(255,255,255,0.6);--color-h4:rgba(255,255,255,0.6);--color-h5:rgba(255,255,255,0.6);--color-h6:rgba(255,255,255,0.6);--color-p:rgba(217,217,217,0.871);--color-list:rgba(217,217,217,0.871);--color-list-hl:#63e0c4;--color-meta:rgba(191,191,191,0.871);--color-link:rgba(191,191,191,0.871);--color-copyright-bkg:#21252b;--link-color:#e4e4e4;--color-text-a10:rgba(238,238,238,0.1);--color-text-a50:rgba(238,238,238,0.5);--color-text-a60:rgba(238,238,238,0.6);--color-text-a70:rgba(238,238,238,0.7);--color-text-a80:rgba(238,238,238,0.8);--color-text-a85:rgba(238,238,238,0.85);--color-text-a90:rgba(238,238,238,0.9);--color-card-a50:rgba(38,38,38,0.5);--color-card-a60:rgba(38,38,38,0.6);--color-card-a70:rgba(38,38,38,0.7);--color-card-a80:rgba(38,38,38,0.8);--color-card-a90:rgba(38,38,38,0.9);--color-card-darken2:#212121;--color-card-lighten5:#333;--color-p-a20:rgba(217,217,217,0.2);--color-p-a70:rgba(217,217,217,0.7);--color-p-a75:rgba(217,217,217,0.75);--color-block-lighten3:#4b4b4b;--color-block-darken2:#3e3e3e;--color-mix60-p-card:rgba(133,133,133,0.922);--color-codeblock-darken6:#101010;--color-mix75-theme-text:rgba(97,221,193,0.968);--color-mix90-block-text:rgba(80,80,80,0.987)}[color-scheme='dark'] img{filter:brightness(70%) !important}[color-scheme='dark'] .blur{background:rgba(31,31,31,0.9) !important}[color-scheme='dark'] .white-box.blur{background:rgba(38,38,38,0.9) !important}[color-scheme='dark'] .nav-main .u-search-input{background:var(--color-card) !important}[color-scheme='dark'] #l_main .article .prev-next>a{background:var(--color-block) !important}[color-scheme='dark'] #l_main .article .prev-next>a:hover{background:var(--color-site-bg) !important}[color-scheme='dark'] .article blockquote{background:var(--color-block) !important}[color-scheme='dark'] .article-title a{color:var(--color-h1) !important}[color-scheme='dark'] #u-search .modal,[color-scheme='dark'] #u-search .modal-header,[color-scheme='dark'] #u-search .modal-body{background:var(--color-card) !important}[color-scheme='dark'] #u-search .modal-body .modal-results .result:hover{background:var(--color-block) !important}[color-scheme='dark'] .u-search-input:hover{background:var(--color-block) !important}[color-scheme='dark'] .u-search-input:focus{background:var(--color-site-body) !important}@media screen and (max-width:500px){[color-scheme='dark'] .l_header .m_search{background:var(--color-site-bg) !important}}@font-face{font-family:'UbuntuMono';src:url("/fonts/UbuntuMono-Regular.ttf");font-weight:'normal';font-style:'normal';font-display:swap}@font-face{font-family:'Varela Round';src:url("/fonts/VarelaRound-Regular.ttf");font-weight:'normal';font-style:'normal';font-display:swap}.l_header{position:fixed;z-index:1000;top:0;width:100%;height:64px;background:var(--color-card);box-shadow:0 1px 2px 0 rgba(0,0,0,0.1);-webkit-box-shadow:0 1px 2px 0 rgba(0,0,0,0.1)}.l_header.auto{transition:opacity .4s ease;-webkit-transition:opacity .4s ease;-khtml-transition:opacity .4s ease;-moz-transition:opacity .4s ease;-o-transition:opacity .4s ease;-ms-transition:opacity .4s ease;visibility:hidden}.l_header.auto.show{opacity:1 !important;-webkit-opacity:1 !important;-moz-opacity:1 !important;visibility:visible}.l_header .container{margin-left:16px;margin-right:16px}.l_header #wrapper{height:100%;user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none}.l_header #wrapper .nav-main,.l_header #wrapper .nav-sub{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;display:flex;flex-wrap:nowrap;-webkit-flex-wrap:nowrap;-khtml-flex-wrap:nowrap;-moz-flex-wrap:nowrap;-o-flex-wrap:nowrap;-ms-flex-wrap:nowrap;justify-content:space-between;-webkit-justify-content:space-between;-khtml-justify-content:space-between;-moz-justify-content:space-between;-o-justify-content:space-between;-ms-justify-content:space-between;align-items:center}.l_header #wrapper .nav-main{transition:all .28s ease;-webkit-transition:all .28s ease;-khtml-transition:all .28s ease;-moz-transition:all .28s ease;-o-transition:all .28s ease;-ms-transition:all .28s ease}.l_header #wrapper.sub .nav-main{transform:translateY(-64px);-webkit-transform:translateY(-64px);-khtml-transform:translateY(-64px);-moz-transform:translateY(-64px);-o-transform:translateY(-64px);-ms-transform:translateY(-64px)}.l_header #wrapper .nav-sub{transition:all .28s ease;-webkit-transition:all .28s ease;-khtml-transition:all .28s ease;-moz-transition:all .28s ease;-o-transition:all .28s ease;-ms-transition:all .28s ease;opacity:0;-webkit-opacity:0;-moz-opacity:0;height:64px;width:calc(100% - 2 * 16px);position:absolute}.l_header #wrapper .nav-sub ::-webkit-scrollbar{display:-webkit-box;display:-moz-box;display:none}@media screen and (min-width:2048px){.l_header #wrapper .nav-sub{max-width:55vw;margin:auto}}.l_header #wrapper.sub .nav-sub{opacity:1;-webkit-opacity:1;-moz-opacity:1}.l_header #wrapper .title{position:relative;color:var(--color-text);padding-left:24px;max-height:64px}.l_header #wrapper .nav-main .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;line-height:64px;padding:0 24px;font-size:1.25rem;font-family:"Varela Round","PingFang SC","Microsoft YaHei",Helvetica,Arial,Helvetica,monospace}.l_header #wrapper .nav-main .title img{height:64px}.l_header .nav-sub{max-width:1080px;margin:auto}.l_header .nav-sub .title{font-weight:bold;font-family:UbuntuMono,"Varela Round","PingFang SC","Microsoft YaHei",Helvetica,Arial,Menlo,Monaco,monospace,sans-serif;line-height:1.2;max-height:64px;white-space:normal;flex-shrink:1}.l_header .switcher{display:-webkit-box;display:-moz-box;display:none;line-height:64px;align-items:center}.l_header .switcher .s-toc{display:-webkit-box;display:-moz-box;display:none}@media screen and (max-width:768px){.l_header .switcher .s-toc{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;display:flex}}.l_header .switcher >li{height:48px;transition:all .28s ease;-webkit-transition:all .28s ease;-khtml-transition:all .28s ease;-moz-transition:all .28s ease;-o-transition:all .28s ease;-ms-transition:all .28s ease;margin:2px}@media screen and (max-width:500px){.l_header .switcher >li{margin:0 1px;height:48px}}.l_header .switcher >li >a{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;display:flex;justify-content:center;-webkit-justify-content:center;-khtml-justify-content:center;-moz-justify-content:center;-o-justify-content:center;-ms-justify-content:center;align-items:center;width:48px;height:48px;padding:.85em 1.1em;border-radius:100px;-webkit-border-radius:100px;border:none;transition:all .28s ease;-webkit-transition:all .28s ease;-khtml-transition:all .28s ease;-moz-transition:all .28s ease;-o-transition:all .28s ease;-ms-transition:all .28s ease;color:var(--theme)}.l_header .switcher >li >a:hover{border:none}.l_header .switcher >li >a.active,.l_header .switcher >li >a:active{border:none;background:var(--color-site-bg)}@media screen and (max-width:500px){.l_header .switcher >li >a{width:36px;height:48px}}.l_header .nav-sub .switcher{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;display:flex}.l_header .m_search{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;display:flex;height:64px;width:240px;transition:all .28s ease;-webkit-transition:all .28s ease;-khtml-transition:all .28s ease;-moz-transition:all .28s ease;-o-transition:all .28s ease;-ms-transition:all .28s ease}@media screen and (max-width:1024px){.l_header .m_search{width:44px;min-width:44px}.l_header .m_search input::placeholder{opacity:0;-webkit-opacity:0;-moz-opacity:0}.l_header .m_search:hover{width:240px}.l_header .m_search:hover input::placeholder{opacity:1;-webkit-opacity:1;-moz-opacity:1}}@media screen and (min-width:500px){.l_header .m_search:hover .input{width:100%}.l_header .m_search:hover .input::placeholder{opacity:1;-webkit-opacity:1;-moz-opacity:1}}@media screen and (max-width:500px){.l_header .m_search{min-width:0}.l_header .m_search input::placeholder{opacity:1;-webkit-opacity:1;-moz-opacity:1}}.l_header .m_search .form{position:relative;display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;display:flex;width:100%;align-items:center}.l_header .m_search .icon{position:absolute;width:36px;left:5px;color:var(--color-meta)}@media screen and (max-width:500px){.l_header .m_search .icon{display:-webkit-box;display:-moz-box;display:none}}.l_header .m_search .input{display:-webkit-box;display:-moz-box;display:block;padding-top:8px;padding-bottom:8px;line-height:1.3;width:100%;color:var(--color-text);background:var(--color-card-darken2);box-shadow:none;-webkit-box-shadow:none;box-sizing:border-box;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;padding-left:40px;font-size:.875rem;border-radius:8px;-webkit-border-radius:8px;border:none;transition:all .28s ease;-webkit-transition:all .28s ease;-khtml-transition:all .28s ease;-moz-transition:all .28s ease;-o-transition:all .28s ease;-ms-transition:all .28s ease}@media screen and (min-width:500px){.l_header .m_search .input:focus{box-shadow:0 4px 8px 0 rgba(0,0,0,0.1);-webkit-box-shadow:0 4px 8px 0 rgba(0,0,0,0.1)}}@media screen and (max-width:500px){.l_header .m_search .input{background:var(--color-block);padding-left:8px;border:none}.l_header .m_search .input:hover,.l_header .m_search .input:focus{border:none}}@media (max-width:500px){.l_header .m_search{left:0;width:0;overflow:hidden;position:absolute;background:var(--color-card-lighten5);transition:all .28s ease;-webkit-transition:all .28s ease;-khtml-transition:all .28s ease;-moz-transition:all .28s ease;-o-transition:all .28s ease;-ms-transition:all .28s ease}.l_header .m_search .input{border-radius:32px;-webkit-border-radius:32px;margin-left:16px;padding-left:16px}.l_header.z_search-open .m_search{width:100%}.l_header.z_search-open .m_search .input{width:calc(100% - 120px)}}ul.m-pc >li>a{color:inherit;border-bottom:2px solid transparent}ul.m-pc >li>a:active,ul.m-pc >li>a.active{border-bottom:2px solid var(--theme)}ul.m-pc li:hover >ul.list-v,ul.list-v li:hover >ul.list-v{display:-webkit-box;display:-moz-box;display:block}ul.nav-list-h{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;display:flex;align-items:stretch}ul.nav-list-h>li{position:relative;justify-content:center;-webkit-justify-content:center;-khtml-justify-content:center;-moz-justify-content:center;-o-justify-content:center;-ms-justify-content:center;height:100%;line-height:2.4;border-radius:4px;-webkit-border-radius:4px}ul.nav-list-h>li >a{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-weight:600}ul.list-v{z-index:1;display:-webkit-box;display:-moz-box;display:none;position:absolute;background:var(--color-card);box-shadow:0 2px 4px 0 rgba(0,0,0,0.08),0 4px 8px 0 rgba(0,0,0,0.08),0 8px 16px 0 rgba(0,0,0,0.08);-webkit-box-shadow:0 2px 4px 0 rgba(0,0,0,0.08),0 4px 8px 0 rgba(0,0,0,0.08),0 8px 16px 0 rgba(0,0,0,0.08);margin-top:-6px;border-radius:4px;-webkit-border-radius:4px;padding:8px 0}ul.list-v.show{display:-webkit-box;display:-moz-box;display:block}ul.list-v hr{margin-top:8px;margin-bottom:8px}ul.list-v >li{white-space:nowrap;word-break:keep-all}ul.list-v >li.header{font-size:.78125rem;font-weight:bold;line-height:2em;color:var(--color-meta);margin:8px 16px 4px}ul.list-v >li.header i{margin-right:8px}ul.list-v >li ul{margin-left:0;display:-webkit-box;display:-moz-box;display:none;margin-top:-40px}ul.list-v .aplayer-container{min-height:64px;padding:6px 16px}ul.list-v >li>a{transition:all .28s ease;-webkit-transition:all .28s ease;-khtml-transition:all .28s ease;-moz-transition:all .28s ease;-o-transition:all .28s ease;-ms-transition:all .28s ease;display:-webkit-box;display:-moz-box;display:block;color:var(--color-list);font-size:.875rem;font-weight:bold;line-height:36px;padding:0 20px 0 16px;text-overflow:ellipsis;margin:0 4px;border-radius:4px;-webkit-border-radius:4px}@media screen and (max-width:1024px){ul.list-v >li>a{line-height:40px}}ul.list-v >li>a >i{margin-right:8px}ul.list-v >li>a:active,ul.list-v >li>a.active{color:var(--color-list-hl)}ul.list-v >li>a:hover{color:var(--color-list-hl);background:var(--color-site-bg)}.l_header .menu >ul>li>a{display:-webkit-box;display:-moz-box;display:block;padding:0 8px}.l_header .menu >ul>li>a >i{margin-right:4px}.l_header ul.nav-list-h>li{color:var(--color-list);line-height:64px}.l_header ul.nav-list-h>li >a{max-height:64px;overflow:hidden;color:inherit}.l_header ul.nav-list-h>li >a:active,.l_header ul.nav-list-h>li >a.active{color:var(--theme)}.l_header ul.nav-list-h>li:hover>a{color:var(--color-list-hl)}.l_header ul.nav-list-h>li i.music{animation:rotate-effect 1.5s linear infinite;-webkit-animation:rotate-effect 1.5s linear infinite;-khtml-animation:rotate-effect 1.5s linear infinite;-moz-animation:rotate-effect 1.5s linear infinite;-o-animation:rotate-effect 1.5s linear infinite;-ms-animation:rotate-effect 1.5s linear infinite}@-moz-keyframes rotate-effect{0%{transform:rotate(0);-webkit-transform:rotate(0);-khtml-transform:rotate(0);-moz-transform:rotate(0);-o-transform:rotate(0);-ms-transform:rotate(0)}25%{transform:rotate(90deg);-webkit-transform:rotate(90deg);-khtml-transform:rotate(90deg);-moz-transform:rotate(90deg);-o-transform:rotate(90deg);-ms-transform:rotate(90deg)}50%{transform:rotate(180deg);-webkit-transform:rotate(180deg);-khtml-transform:rotate(180deg);-moz-transform:rotate(180deg);-o-transform:rotate(180deg);-ms-transform:rotate(180deg)}75%{transform:rotate(270deg);-webkit-transform:rotate(270deg);-khtml-transform:rotate(270deg);-moz-transform:rotate(270deg);-o-transform:rotate(270deg);-ms-transform:rotate(270deg)}100%{transform:rotate(360deg);-webkit-transform:rotate(360deg);-khtml-transform:rotate(360deg);-moz-transform:rotate(360deg);-o-transform:rotate(360deg);-ms-transform:rotate(360deg)}}@-webkit-keyframes rotate-effect{0%{transform:rotate(0);-webkit-transform:rotate(0);-khtml-transform:rotate(0);-moz-transform:rotate(0);-o-transform:rotate(0);-ms-transform:rotate(0)}25%{transform:rotate(90deg);-webkit-transform:rotate(90deg);-khtml-transform:rotate(90deg);-moz-transform:rotate(90deg);-o-transform:rotate(90deg);-ms-transform:rotate(90deg)}50%{transform:rotate(180deg);-webkit-transform:rotate(180deg);-khtml-transform:rotate(180deg);-moz-transform:rotate(180deg);-o-transform:rotate(180deg);-ms-transform:rotate(180deg)}75%{transform:rotate(270deg);-webkit-transform:rotate(270deg);-khtml-transform:rotate(270deg);-moz-transform:rotate(270deg);-o-transform:rotate(270deg);-ms-transform:rotate(270deg)}100%{transform:rotate(360deg);-webkit-transform:rotate(360deg);-khtml-transform:rotate(360deg);-moz-transform:rotate(360deg);-o-transform:rotate(360deg);-ms-transform:rotate(360deg)}}@-o-keyframes rotate-effect{0%{transform:rotate(0);-webkit-transform:rotate(0);-khtml-transform:rotate(0);-moz-transform:rotate(0);-o-transform:rotate(0);-ms-transform:rotate(0)}25%{transform:rotate(90deg);-webkit-transform:rotate(90deg);-khtml-transform:rotate(90deg);-moz-transform:rotate(90deg);-o-transform:rotate(90deg);-ms-transform:rotate(90deg)}50%{transform:rotate(180deg);-webkit-transform:rotate(180deg);-khtml-transform:rotate(180deg);-moz-transform:rotate(180deg);-o-transform:rotate(180deg);-ms-transform:rotate(180deg)}75%{transform:rotate(270deg);-webkit-transform:rotate(270deg);-khtml-transform:rotate(270deg);-moz-transform:rotate(270deg);-o-transform:rotate(270deg);-ms-transform:rotate(270deg)}100%{transform:rotate(360deg);-webkit-transform:rotate(360deg);-khtml-transform:rotate(360deg);-moz-transform:rotate(360deg);-o-transform:rotate(360deg);-ms-transform:rotate(360deg)}}@keyframes rotate-effect{0%{transform:rotate(0);-webkit-transform:rotate(0);-khtml-transform:rotate(0);-moz-transform:rotate(0);-o-transform:rotate(0);-ms-transform:rotate(0)}25%{transform:rotate(90deg);-webkit-transform:rotate(90deg);-khtml-transform:rotate(90deg);-moz-transform:rotate(90deg);-o-transform:rotate(90deg);-ms-transform:rotate(90deg)}50%{transform:rotate(180deg);-webkit-transform:rotate(180deg);-khtml-transform:rotate(180deg);-moz-transform:rotate(180deg);-o-transform:rotate(180deg);-ms-transform:rotate(180deg)}75%{transform:rotate(270deg);-webkit-transform:rotate(270deg);-khtml-transform:rotate(270deg);-moz-transform:rotate(270deg);-o-transform:rotate(270deg);-ms-transform:rotate(270deg)}100%{transform:rotate(360deg);-webkit-transform:rotate(360deg);-khtml-transform:rotate(360deg);-moz-transform:rotate(360deg);-o-transform:rotate(360deg);-ms-transform:rotate(360deg)}}.menu-phone li ul.list-v{right:calc(100% - 0.5 * 16px)}.menu-phone li ul.list-v ul{right:calc(100% - 0.5 * 16px)}#wrapper{max-width:1080px;margin:auto}@media screen and (min-width:2048px){#wrapper{max-width:55vw}}#wrapper .menu{-webkit-box-flex:1;-moz-box-flex:1;-webkit-flex:1 1;-ms-flex:1 1;flex:1 1;margin:0 16px 0 0}#wrapper .menu .list-v ul{left:calc(100% - 0.5 * 16px)}.menu-phone{display:-webkit-box;display:-moz-box;display:none;margin-top:16px;right:8px;transition:all .28s ease;-webkit-transition:all .28s ease;-khtml-transition:all .28s ease;-moz-transition:all .28s ease;-o-transition:all .28s ease;-ms-transition:all .28s ease}.menu-phone ul{right:calc(100% - 0.5 * 16px)}@media screen and (max-width:500px){.menu-phone{display:-webkit-box;display:-moz-box;display:block}}.l_header{max-width:65vw;left:calc((100% - 65vw) * 0.5);border-bottom-left-radius:8px;border-bottom-right-radius:8px}@media screen and (max-width:2048px){.l_header{max-width:1112px;left:calc((100% - 1112px) * 0.5)}}@media screen and (max-width:1112px){.l_header{left:0;border-radius:0;-webkit-border-radius:0;max-width:100%}}@media screen and (max-width:500px){.l_header .container{margin-left:0;margin-right:0}.l_header #wrapper .nav-main .title{padding-left:16px;padding-right:16px}.l_header #wrapper .nav-sub{width:100%}.l_header #wrapper .nav-sub .title{overflow-y:scroll;margin-top:2px;padding:8px 16px}.l_header #wrapper .switcher{display:-webkit-box;display:-moz-box;display:-ms-flexbox;display:-webkit-flex;display:flex;display:flex;margin-right:8px}.l_header .menu{display:-webkit-box;display:-moz-box;display:none}}@media screen and (max-width:500px){.list-v li{max-width:270px}}#u-search{display:-webkit-box;display:-moz-box;display:none;position:fixed;top:0;left:0;width:100%;height:100%;padding:60px 20px;z-index:1001}@media screen and (max-width:680px){#u-search{padding:0}}@media screen and (prefers-color-scheme:dark) and (max-width:500px){.l_header .m_search{background:var(--color-site-bg) !important}}</style><link rel="stylesheet" href="/css/style.css" media="print" onload="this.media='all';this.onload=null"><noscript><link rel="stylesheet" href="/css/style.css"></noscript><script>let userColorScheme=localStorage.getItem("color-scheme");if(userColorScheme){document.documentElement.setAttribute("color-scheme",userColorScheme);}</script><script>// global.js 此文件硬编码到head中
+/************这个文件存放不需要重载的全局变量和全局函数*********/
+/**
+ * Volantis 主题全局变量
+ * 定义 window.volantis 全局对象和基础工具函数，需在所有其他脚本之前同步加载。
+ *
+ * 模块结构：
+ *   volantis.dom          - DOM 选择与封装
+ *   volantis.EventListener - 事件监听器管理（Pjax 清理）
+ *   volantis.pjax         - Pjax 生命周期回调
+ *   volantis.dark         - 暗色模式切换
+ *   volantis.js/css       - 动态脚本/样式加载（按需加载用）
+ *   volantis.scroll       - 滚动事件引擎
+ *   volantis.layoutHelper - 布局注入辅助
+ *   volantis.requestAnimationFrame - rAF 兼容封装
+ */
+// 全局变量和函数
+// window.volantis = {}; // volantis 全局变量
+/**
+ * 内存安全的全局 volantis 对象实现
+ * 特性：
+ * 1. 支持 window.volantis.xxx = yyy 直观赋值语法
+ * 2. 基于 WeakMap 存储数据，自动回收内存
+ * 3. 支持属性枚举（如 Object.keys(window.volantis)）
+ * 4. 支持删除属性（delete window.volantis.xxx）
+ */
+(function initializeVolantis() {
+  // 1. 初始化 WeakMap 存储实际数据（键：volantisProxy 实例，值：属性键值对）
+  const volantisDataStore = new WeakMap();
+
+  // 2. 创建 Proxy 代理处理属性访问
+  const volantisProxy = new Proxy({}, {
+    /**
+     * 拦截属性读取（如 window.volantis.dom）
+     * @param {Object} target - 代理目标对象（仅作为占位符，不存储数据）
+     * @param {string} prop - 访问的属性名
+     * @returns {any} 属性值或 undefined
+     */
+    get(target, prop) {
+      const data = volantisDataStore.get(volantisProxy);
+      return data?.[prop]; // 使用可选链避免数据未初始化时的错误
+    },
+
+    /**
+     * 拦截属性赋值（如 window.volantis.dom = "a"）
+     * @param {Object} target - 代理目标对象
+     * @param {string} prop - 赋值的属性名
+     * @param {any} value - 赋值的属性值
+     * @returns {boolean} 赋值是否成功
+     */
+    set(target, prop, value) {
+      // 初始化数据容器（若不存在）
+      if (!volantisDataStore.has(volantisProxy)) {
+        volantisDataStore.set(volantisProxy, Object.create(null)); // 使用无原型对象避免原型污染
+      }
+      // 存储属性值
+      const data = volantisDataStore.get(volantisProxy);
+      data[prop] = value;
+      return true; // 符合 Proxy 规范，返回成功标志
+    },
+
+    /**
+     * 拦截属性删除（如 delete window.volantis.dom）
+     * @param {Object} target - 代理目标对象
+     * @param {string} prop - 要删除的属性名
+     * @returns {boolean} 删除是否成功
+     */
+    deleteProperty(target, prop) {
+      const data = volantisDataStore.get(volantisProxy);
+      if (!data || !Object.prototype.hasOwnProperty.call(data, prop)) {
+        return false; // 属性不存在，删除失败
+      }
+      delete data[prop];
+      // 若数据为空，清理 WeakMap 条目（优化内存回收）
+      if (Object.keys(data).length === 0) {
+        volantisDataStore.delete(volantisProxy);
+      }
+      return true;
+    },
+
+    /**
+     * 拦截属性枚举（如 Object.keys(window.volantis)）
+     * @param {Object} target - 代理目标对象
+     * @returns {string[]} 可枚举的属性名数组
+     */
+    ownKeys(target) {
+      const data = volantisDataStore.get(volantisProxy);
+      return data ? Object.keys(data) : [];
+    },
+
+    /**
+     * 拦截属性描述符查询（如 Object.getOwnPropertyDescriptor）
+     * @param {Object} target - 代理目标对象
+     * @param {string} prop - 属性名
+     * @returns {PropertyDescriptor|undefined} 属性描述符
+     */
+    getOwnPropertyDescriptor(target, prop) {
+      const data = volantisDataStore.get(volantisProxy);
+      if (!data || !Object.prototype.hasOwnProperty.call(data, prop)) {
+        return undefined;
+      }
+      return {
+        value: data[prop],
+        writable: true,
+        enumerable: true,
+        configurable: true
+      };
+    }
+  });
+
+  // 3. 挂载到 window 对象，暴露全局访问入口
+  Object.defineProperty(window, 'volantis', {
+    value: volantisProxy,
+    writable: true, // 允许后续手动设置为 null 触发清理
+    configurable: true,
+    enumerable: true
+  });
+
+})();
+// 页面DOM操作模块
+volantis.dom = {}; // 页面Dom see: /source/js/app.js etc.
+/******************** volantis.getFunctionHash ********************************/
+// 简易文本哈希
+volantis.simpleTextHash= (str) => {
+  // 初始哈希值：选择质数5381（DJB2算法推荐的起始值）
+  let hash = 5381;
+  // 遍历每个字符，更新哈希值
+  for (let i = 0; i < str.length; i++) {
+    // 等价于 hash = hash * 33 + charCode（位移运算更高效）
+    hash = (hash << 5) + hash + str.charCodeAt(i);
+    // 避免数值过大溢出（可选：取模2^32，模拟32位无符号整数）
+    hash = hash & hash; // 或 hash >>> 0（转换为无符号）
+  }
+  // 转换为十六进制字符串，确保至少8位（补前导零）
+  return hash.toString(16).padStart(8, '0');
+}
+
+// 获取函数内容的哈希
+volantis.getFunctionHash= (func) => {
+    // 提取函数源码字符串
+    const funcStr = func.toString();
+    // 计算哈希值
+    return volantis.simpleTextHash(funcStr);
+}
+
+// 测试示例
+//function sampleFunc(a, b) {
+//    return a * b + 10;
+//}
+//console.log(volantis.getFunctionHash(sampleFunc)); // 输出函数源码的哈希
+/******************** volantis.EventListener ********************************/
+// 事件监听器 see: /source/js/app.js
+// 事件监听器模块
+volantis.EventListener = {
+  list: [],
+
+  // 移除所有需要清理的事件监听器
+  remove() {
+    this.list.forEach(listener => {
+      listener.ele.removeEventListener(listener.type, listener.f, false);
+    });
+    this.list = [];
+  }
+};
+
+// 事件监听器构造函数
+class VolantisEventListener {
+  constructor(type, handler, element) {
+    this.type = type;
+    this.f = handler;
+    this.ele = element;
+  }
+}
+/******************** volantis.dom.$ ********************************/
+// 注：这里没有选择器，也没有forEach一次只处理一个dom，这里重新封装主题常用的dom方法，返回的是dom对象，对象包含了以下方法，同时保留dom的原生API
+// DOM 操作封装
+class VolantisDom {
+  constructor(ele) {
+    this._ele = ele || document.createElement('div');
+    return new Proxy(this, {
+      get(target, prop) {
+        if (target[prop] !== undefined) {
+          return target[prop];
+        }
+        if (target._ele[prop] !== undefined) {
+          if (typeof target._ele[prop] === 'function') {
+            return target._ele[prop].bind(target._ele);
+          }
+          return target._ele[prop];
+        }
+        return undefined;
+      },
+      set(target, prop, value) {
+        if (target._ele[prop] !== undefined) {
+          target._ele[prop] = value;
+          return true;
+        }
+        target[prop] = value;
+        return true;
+      }
+    });
+  }
+
+  // 自定义方法
+  find(selector) {
+    const found = this._ele.querySelector(selector);
+    return found ? new VolantisDom(found) : null;
+  }
+
+  hasClass(className) {
+    return this._ele.classList.contains(className);
+  }
+
+  addClass(classNames) {
+    if (typeof classNames !== 'string') return this;
+    classNames.split(' ').forEach(className => {
+      className && this._ele.classList.add(className);
+    });
+    return this;
+  }
+
+  removeClass(classNames) {
+    if (typeof classNames !== 'string') return this;
+    classNames.split(' ').forEach(className => {
+      className && this._ele.classList.remove(className);
+    });
+    return this;
+  }
+
+  toggleClass(classNames) {
+    if (typeof classNames !== 'string') return this;
+    classNames.split(' ').forEach(className => {
+      className && this._ele.classList.toggle(className);
+    });
+    return this;
+  }
+
+  on(event, handler, removeOnPjax = true) {
+    if (typeof handler !== 'function') return this;
+    this._ele.addEventListener(event, handler, false);
+    if (removeOnPjax) {
+      volantis.EventListener.list.push(
+        new VolantisEventListener(event, handler, this._ele)
+      );
+    }
+    return this;
+  }
+
+  click(handler, removeOnPjax) {
+    return this.on('click', handler, removeOnPjax);
+  }
+
+  scroll(handler, removeOnPjax) {
+    return this.on('scroll', handler, removeOnPjax);
+  }
+
+  html(content) {
+    if (content === undefined) {
+      return this._ele.innerHTML;
+    }
+    this._ele.innerHTML = content;
+    return this;
+  }
+
+  hide() {
+    this._ele.classList.remove('show');
+    this._ele.style.removeProperty('display');
+    return this;
+  }
+
+  show() {
+    this._ele.classList.add('show');
+    this._ele.style.removeProperty('display');
+    return this;
+  }
+}
+// DOM 选择工厂函数
+volantis.dom.$ = (ele) => {
+  if (!ele) return null;
+  if (ele instanceof VolantisDom) {
+    return ele;
+  }
+  if (ele instanceof NodeList || ele instanceof HTMLCollection) {
+    return Array.from(ele).map(item => new VolantisDom(item));
+  }
+  if (ele instanceof Node) {
+    return new VolantisDom(ele);
+  }
+  return null;
+};
+/******************** RunItem ********************************/
+// 任务执行管理器
+class RunItem {
+  constructor() {
+    this.list = [];
+  }
+
+  start() {
+    this.list.forEach(item => item.run());
+  }
+
+  // name 存在时同名替换，否则追加
+  push(fn, name, useRequestAnimationFrame = true) {
+    if (typeof fn !== 'function') return;
+
+    let taskFn = fn;
+    if (useRequestAnimationFrame) {
+      taskFn = () => {
+        volantis.requestAnimationFrame(fn);
+      };
+    }
+
+    name = name || volantis.getFunctionHash(fn)
+    const idx = this.list.findIndex(item => item.name === name);
+    if (idx !== -1) {
+      this.list[idx] = new TaskItem(taskFn, name);
+      return;
+    }
+    this.list.push(new TaskItem(taskFn, name));
+  }
+
+  remove(name) {
+    if (typeof name !== 'string') return;
+    this.list = this.list.filter(item => item.name !== name);
+  }
+}
+
+class TaskItem {
+  constructor(fn, name) {
+    this.name = name || volantis.getFunctionHash(fn);
+    this.fn = fn;
+  }
+
+  run() {
+    try {
+      this.fn();
+    } catch (error) {
+      console.error(`Error executing task ${this.name}:`, error);
+    }
+  }
+}
+/******************** Pjax ********************************/
+// /layout/_plugins/pjax/index.ejs
+// volantis.pjax.send(callBack[,"callBackName"]) 传入pjax:send回调函数
+// volantis.pjax.push(callBack[,"callBackName"]) 传入pjax:complete回调函数
+// volantis.pjax.error(callBack[,"callBackName"]) 传入pjax:error回调函数
+volantis.pjax = {};
+volantis.pjax.method = {
+  complete: new RunItem(),
+  error: new RunItem(),
+  send: new RunItem()
+};
+volantis.pjax = Object.assign(volantis.pjax, {
+  push: volantis.pjax.method.complete.push.bind(volantis.pjax.method.complete),
+  error: volantis.pjax.method.error.push.bind(volantis.pjax.method.error),
+  send: volantis.pjax.method.send.push.bind(volantis.pjax.method.send)
+});
+/******************** RightMenu ********************************/
+  // volantis.rightmenu.handle(callBack[,"callBackName"]) 外部菜单项控制
+  // 可在 volantis.mouseEvent 处获取右键事件
+  volantis.rightmenu = {};
+  volantis.rightmenu.method = {
+    handle: new RunItem(),
+  }
+  volantis.rightmenu = Object.assign(volantis.rightmenu, {
+    handle: volantis.rightmenu.method.handle.push.bind(volantis.rightmenu.method.handle),
+  });
+/********************  Dark Mode  ********************************/
+  // /layout/_partial/scripts/darkmode.ejs
+  // volantis.dark.mode 当前模式 dark or light
+  // volantis.dark.toggle() 暗黑模式触发器
+  // volantis.dark.push(callBack[,"callBackName"]) 传入触发器回调函数
+volantis.dark = {};
+volantis.dark.method = {
+  toggle: new RunItem()
+};
+volantis.dark = Object.assign(volantis.dark, {
+  push: volantis.dark.method.toggle.push.bind(volantis.dark.method.toggle)
+});
+  /********************  Message  ********************************/
+  // VolantisApp.message
+  /********************  isMobile  ********************************/
+  // /source/js/app.js
+  // volantis.isMobile
+  // volantis.isMobileOld
+  /********************脚本动态加载函数********************************/
+  // volantis.js(src, cb)  cb 可以传入onload回调函数 或者 JSON对象 例如: volantis.js("src", ()=>{}) 或 volantis.js("src", {defer:true,onload:()=>{}})
+  // volantis.css(src)
+
+  // 返回Promise对象，如下方法同步加载资源，这利于处理文件资源之间的依赖关系，例如：APlayer 需要在 MetingJS 之前加载
+  // (async () => {
+  //     await volantis.js("...theme.plugins.aplayer.js.aplayer...")
+  //     await volantis.js("...theme.plugins.aplayer.js.meting...")
+  // })();
+
+// 脚本动态加载（按需加载用）
+// volantis.js(src, cb)  cb: onload 回调或属性对象 {defer:true, onload:()=>{}}
+// volantis.css(src)
+volantis.js = (src, cb) => {
+  const escapeSelector = str => str.replace(/[#".'()[\]]/g, '\\$&');
+  return new Promise((resolve, reject) => {
+    setTimeout(function () {
+    const existingScript = document.querySelector(`script[src="${escapeSelector(src)}"]`);
+    if (existingScript) {
+      resolve();
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = src;
+
+    const handleLoad = () => {
+      if (typeof cb === 'function') cb();
+      resolve();
+    };
+
+    script.onload = handleLoad;
+    script.onerror = () => reject(new Error(`Failed to load script: ${src}`));
+
+    if (cb && typeof cb === 'object' && !Array.isArray(cb)) {
+      for (const p in cb) {
+        if (!cb.hasOwnProperty(p)) continue;
+        if (p === 'onload') {
+          script.onload = () => {
+            cb[p]();
+            resolve();
+          };
+        } else if (p === 'pjax') {
+          script.setAttribute('pjax', '');
+          script.setAttribute('data-pjax', '');
+        } else if (cb[p] === true) {
+          script.setAttribute(p, '');
+        } else {
+          script.setAttribute(p, cb[p]);
+        }
+      }
+    }
+
+    (document.head || document.documentElement).appendChild(script);
+    });
+  });
+};
+
+volantis.css = (src) => {
+  const escapeSelector = str => str.replace(/[#".'()[\]]/g, '\\$&');
+  return new Promise((resolve, reject) => {
+   setTimeout(function () {
+    const existingLink = document.querySelector(`link[href="${escapeSelector(src)}"]`);
+    if (existingLink) {
+      resolve();
+      return;
+    }
+    const link = document.createElement('link');
+    Object.assign(link, {
+      rel: 'stylesheet',
+      href: src,
+      onload: () => resolve(),
+      onerror: () => reject(new Error(`Failed to load CSS: ${src}`))
+    });
+    document.head.appendChild(link);
+    });
+  });
+};
 
 
-<!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
+  /********************按需加载的插件********************************/
+  // volantis.import.jQuery().then(()=>{})
+  volantis.import = {
+    jQuery: () => {
+      if (typeof jQuery == "undefined") {
+        return volantis.js(volantis.GLOBAL_CONFIG.cdn.jquery)
+      } else {
+        return new Promise(resolve => {
+          resolve()
+        });
+      }
+    }
+  }
+  /********************** 节流和防抖 ********************************/
+  // 节流函数：确保指定时间内仅执行一次 时间戳版本的节流实现
+  volantis.throttle = (func, delay = 200) => {
+    let lastTime = 0;
+    return function (...args) {
+      const now = Date.now();
+      if (now - lastTime >= delay) {
+        func.apply(this, args);
+        lastTime = now;
+      }
+    };
+  };
+  // 防抖函数 setTimeout实现
+  volantis.debounce = (func, wait = 200) => {
+    let timer = null;
+    return function () {
+      if (timer) {
+        clearTimeout(timer)
+      }
+      timer = setTimeout(() => {
+        func.apply(this, arguments)
+        timer = null
+      }, wait)
+    };
+  };
+  /********************** requestAnimationFrame ********************************/
+  // 1、requestAnimationFrame 会把每一帧中的所有 DOM 操作集中起来，在一次重绘或回流中就完成，并且重绘或回流的时间间隔紧紧跟随浏览器的刷新频率，一般来说，这个频率为每秒60帧。
+  // 2、在隐藏或不可见的元素中，requestAnimationFrame 将不会进行重绘或回流，这当然就意味着更少的的 cpu，gpu 和内存使用量。
+  volantis.requestAnimationFrame = (fn) => {
+    if (!window.requestAnimationFrame) {
+      window.requestAnimationFrame = window.requestAnimationFrame || window.mozRequestAnimationFrame || window.webkitRequestAnimationFrame || function (callback) {
+        return window.setTimeout(callback, 1000 / 60);
+      };
+    }
+    return window.requestAnimationFrame(fn);
+  };
+  // 3. 基于 requestAnimationFrame 的节流函数
+  volantis.rafThrottle = (fn) => {
+      let rafId = null
+      return (...args) => {
+        if (rafId) return
+        rafId = volantis.requestAnimationFrame(() => {
+          fn(...args)
+          rafId = null
+        })
+      }
+  };
+/************************ layoutHelper *****************************************/
+// Layout Helper
+volantis.layoutHelper = (helper, html, opt = {}) => {
+  const { clean = false, pjax = true } = { ...opt };
+  const handleLayout = () => {
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html;
+    const layoutHelper = document.querySelector(`#layoutHelper-${helper}`);
+    if (layoutHelper) {
+      if (clean) layoutHelper.innerHTML = '';
+      layoutHelper.append(tempDiv);
+    }
+  };
 
+  handleLayout();
+  if (pjax) {
+    volantis.pjax.push(handleLayout, `layoutHelper-${helper}`);
+  }
+};
+/****************************** 滚动事件处理 ****************************************/
+// 滚动事件处理
+volantis.scroll = {
+    engine: new RunItem(),
+    unengine: new RunItem(),
+  };
+  volantis.scroll = Object.assign(volantis.scroll, {
+    push: volantis.scroll.engine.push.bind(volantis.scroll.engine),
+  });
+  // 滚动条距离顶部的距离
+  volantis.scroll.getScrollTop = () => {
+    let scrollPos;
+    if (window.pageYOffset) {
+      scrollPos = window.pageYOffset;
+    } else if (document.compatMode && document.compatMode != 'BackCompat') {
+      scrollPos = document.documentElement.scrollTop;
+    } else if (document.body) {
+      scrollPos = document.body.scrollTop;
+    }
+    return scrollPos;
+  }
+  volantis.scroll.scrollHeight = function () {
+    return Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight,
+    )
+  }
+  volantis.scroll.offsetHeight = function () {
+    return Math.min(
+      document.body.offsetHeight,
+      document.documentElement.offsetHeight,
+      document.body.clientHeight,
+      document.documentElement.clientHeight
+    )
+  }
+  volantis.scroll.progress = function () {
+    return volantis.scroll.getScrollTop() / (volantis.scroll.scrollHeight() - volantis.scroll.offsetHeight())
+  }
+  // 使用 requestAnimationFrame 处理滚动事件
+  // `volantis.scroll.del` 中存储了一个数值, 该数值检测一定时间间隔内滚动条滚动的位移, 数值的检测频率是浏览器的刷新频率. 数值为正数时, 表示向下滚动. 数值为负数时, 表示向上滚动.
+  volantis.scroll.handleScrollEvents = () => {
+    volantis.scroll.lastScrollTop = volantis.scroll.getScrollTop()
+    function loop() {
+      const scrollTop = volantis.scroll.getScrollTop();
+      if (volantis.scroll.lastScrollTop !== scrollTop) {
+        volantis.scroll.del = scrollTop - volantis.scroll.lastScrollTop;
+        volantis.scroll.lastScrollTop = scrollTop;
+        // if (volantis.scroll.del > 0) {
+        //   console.log("向下滚动");
+        // } else {
+        //   console.log("向上滚动");
+        // }
+        // 注销过期的unengine未滚动事件
+        volantis.scroll.unengine.list = []
+        volantis.scroll.engine.start();
+      } else {
+        volantis.scroll.unengine.start();
+      }
+      volantis.requestAnimationFrame(loop)
+    }
+    volantis.requestAnimationFrame(loop)
+  }
+  volantis.scroll.handleScrollEvents()
+  volantis.scroll.ele = null;
+  // 触发页面滚动至目标元素位置
+  volantis.scroll.to = (ele, option = {}) => {
+    if (!ele) return;
+    volantis.scroll.ele = ele;
+    // 默认配置
+    opt = {
+      top: ele.getBoundingClientRect().top + document.documentElement.scrollTop,
+      behavior: volantis.GLOBAL_CONFIG.scroll_behavior
+    }
+    // 定义配置
+    if ("top" in option) {
+      opt.top = option.top
+    }
+    if ("behavior" in option) {
+      opt.behavior = option.behavior
+    }
+    if ("addTop" in option) {
+      opt.top += option.addTop
+    }
+    if (!("observerDic" in option)) {
+      option.observerDic = 100
+    }
+    // 滚动
+    window.scrollTo(opt);
+    // 监视器
+    // 监视并矫正元素滚动到指定位置
+    // 用于处理 lazyload 引起的 cls 导致的定位失败问题
+    // option.observer = false
+    if (option.observer) {
+      setTimeout(() => {
+        if (volantis.scroll.ele != ele) {
+          return
+        }
+        volantis.scroll.unengine.push(() => {
+          let me = ele.getBoundingClientRect().top
+          if (!(me >= -option.observerDic && me <= option.observerDic)) {
+            volantis.scroll.to(ele, option)
+          }
+          volantis.scroll.unengine.remove("unengineObserver")
+        }, "unengineObserver")
+      }, 1000)
+    }
+  }
+  /********************** Content Visibility ********************************/
+  // 见 source/css/first.styl 如果遇到任何问题 删除 .post-story 即可
+  // 一个元素被声明 content-visibility 属性后 如果元素不在 viewport 中 浏览器不会计算其后代元素样式和属性 从而节省 Style & Layout 耗时
+  // content-visibility 的副作用: 锚点失效 等等(实验初期 暂不明确), 使用此方法清除样式
+  volantis.cleanContentVisibility = () => {
+    if (document.querySelector(".post-story")) {
+      console.log("cleanContentVisibility");
+      document.querySelectorAll(".post-story").forEach(e => {
+        e.classList.remove("post-story")
+      })
+    }
+  }
+/******************************************************************************/
+/******************************************************************************/
+/******************************************************************************/
+//图像加载出错时的处理
+// 图片错误降级
+function errorImgAvatar(img) {
+  img.src = volantis.GLOBAL_CONFIG.default.avatar;
+  img.srcset = volantis.GLOBAL_CONFIG.default.avatar;
+  img.onerror = null;
+}
 
+function errorImgCover(img) {
+  img.src = volantis.GLOBAL_CONFIG.default.cover;
+  img.srcset = volantis.GLOBAL_CONFIG.default.cover;
+  img.onerror = null;
+}
+/******************************************************************************/
+// Hack Interval
+// 保存原生定时器方法
+const nativeSetTimeout = window.setTimeout;
+const nativeSetInterval = window.setInterval;
+const nativeClearTimeout = window.clearTimeout;
+const nativeClearInterval = window.clearInterval;
 
-<head>
-  <meta charset="UTF-8">
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="https://raw.githubusercontent.com/Afret1/image/master/img/202205201554336.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
+// 存储活动定时器ID的数组
+volantis.activeTimeout = [];
+volantis.activeInterval = [];
+
+// 重写setTimeout：执行后自动移除ID
+window.setTimeout = function(callback, delay, ...args) {
+  // 包装回调函数，执行后从列表移除ID
+  const wrappedCallback = function(...innerArgs) {
+    try {
+      // 执行原始回调（保持this指向和参数传递）
+      return callback.apply(this, innerArgs);
+    } finally {
+      // 无论回调是否报错，均移除ID
+      const index = volantis.activeTimeout.indexOf(timerId);
+      if (index !== -1) volantis.activeTimeout.splice(index, 1);
+    }
+  };
   
-  <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="Afreto">
-  <meta name="keywords" content="">
-  
-    <meta name="description" content="差那么点意思啊">
-<meta property="og:type" content="article">
-<meta property="og:title" content="vim handbook">
-<meta property="og:url" content="http://example.com/2019/06/26/vim-%E7%9C%9F%E7%9A%84%E6%98%AF%E5%A4%AA%E5%A5%BD%E7%94%A8%E4%BA%86/index.html">
-<meta property="og:site_name" content="Afreto&#39;s blog">
-<meta property="og:description" content="差那么点意思啊">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2019-06-26T07:14:36.000Z">
-<meta property="article:modified_time" content="2024-11-28T10:54:25.379Z">
-<meta property="article:author" content="Afreto">
-<meta property="article:tag" content="vim">
-<meta name="twitter:card" content="summary_large_image">
-  
-  
-  <title>vim handbook - Afreto&#39;s blog</title>
+  // 调用原生setTimeout获取ID
+  const timerId = nativeSetTimeout(wrappedCallback, delay, ...args);
+  // 添加到活动列表
+  volantis.activeTimeout.push(timerId);
+  return timerId;
+};
 
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+// 重写setInterval：需显式清除才移除ID
+window.setInterval = function(callback, delay, ...args) {
+  const timerId = nativeSetInterval(callback, delay, ...args);
+  volantis.activeInterval.push(timerId);
+  return timerId;
+};
 
+// 重写清除方法：同步移除ID列表记录
+window.clearTimeout = function(timerId) {
+  nativeClearTimeout(timerId);
+  const index = volantis.activeTimeout.indexOf(timerId);
+  if (index !== -1) volantis.activeTimeout.splice(index, 1);
+};
 
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
-
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
-
-
-
-<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-
-  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
-  
-    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
-  
-
-
-
-
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.8.14","typing":{"enable":true,"typeSpeed":80,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
-  </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-
-  
-<meta name="generator" content="Hexo 6.3.0"></head>
-
-
-<body>
-  
-
-  <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>Afreto~</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/">
-                
-                由我自横
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/">
-                
-                不求甚解
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/tags/cave">
-                
-                四时风物
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/tags/">
-                
-                风之甬道
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/">
-                
-                星火满天
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">&nbsp;<i
-                class="iconfont icon-dark" id="color-toggle-icon"></i>&nbsp;</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-</nav>
-
-  
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('https://raw.githubusercontent.com/Afret1/image/master/img/202204051313924.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="vim handbook"></span>
-          
-        </div>
-
-        
-          
-  <div class="mt-3">
-    
-    
-  </div>
-
-  <div class="mt-1">
-    
-
-    
-
-    
-    
-  </div>
-
-
-        
-      </div>
-
-      
-    </div>
-  </div>
-</div>
-
-</div>
-
-  </header>
-
-  <main>
-    
-      
-
-<div class="container-fluid nopadding-x">
-  <div class="row nomargin-x">
-    <div class="side-col d-none d-lg-block col-lg-2">
-      
-
-    </div>
-
-    <div class="col-lg-8 nopadding-x-md">
-      <div class="container nopadding-x-md" id="board-ctn">
-        <div id="board">
-          <article class="post-content mx-auto">
-            <!-- SEO header -->
-            <h1 style="display: none">vim handbook</h1>
-            
-            <div class="markdown-body">
-              
-              <p>差那么点意思啊</p>
-<span id="more"></span>
-
-
-<p><a target="_blank" rel="noopener" href="https://www.imooc.com/video/19453">参考教程</a><br><a target="_blank" rel="noopener" href="https://yianwillis.github.io/vimcdoc/doc/usr_03.html#usr_03.txt">参考教程</a></p>
-<h1 id="记个终端的"><a href="#记个终端的" class="headerlink" title="记个终端的"></a>记个终端的</h1><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">ctrl + b 前移光标<br>ctrl + f 后移光标<br></code></pre></td></tr></table></figure>
-
-
-
-<h1 id="词移动"><a href="#词移动" class="headerlink" title="词移动"></a>词移动</h1><h2 id="w"><a href="#w" class="headerlink" title="w"></a>w</h2><p>“w” 移动到下一个单词的词首</p>
-<pre><code class="hljs">    This is a line with example text 
+window.clearInterval = function(timerId) {
+  nativeClearInterval(timerId);
+  const index = volantis.activeInterval.indexOf(timerId);
+  if (index !== -1) volantis.activeInterval.splice(index, 1);
+};
+volantis.getActiveInterval = function () {
+  return [...volantis.activeInterval];
+}
+volantis.getActiveTimeout = function () {
+  return [...volantis.activeTimeout];
+}
+volantis.clearAllTimers = function (){
+  volantis.getActiveInterval().forEach(function(i) {
+    clearInterval(i);
+  });
+  volantis.getActiveTimeout().forEach(function(i) {
+    clearTimeout(i);
+  });
+}
+volantis.pjax.send(volantis.clearAllTimers,"clearAllTimers");
+/******************************************************************************/
+// DOMContentLoaded：缓存 DOM 引用
+document.addEventListener('DOMContentLoaded', function () {
+  /******************** volantis.dom ********************************/
+  // 页面选择器 将dom对象缓存起来 see: /source/js/app.js etc.
+  volantis.dom.bodyAnchor = volantis.dom.$(document.getElementById("safearea")); // 页面主体
+  volantis.dom.topBtn = volantis.dom.$(document.getElementById('s-top')); // 向上
+  volantis.dom.wrapper = volantis.dom.$(document.getElementById('wrapper')); // 整个导航栏
+  volantis.dom.coverAnchor = volantis.dom.$(document.querySelector('#l_cover .cover-wrapper')); // 1个
+  volantis.dom.switcher = volantis.dom.$(document.querySelector('#l_header .switcher .s-search')); // 搜索按钮   移动端 1个
+  volantis.dom.header = volantis.dom.$(document.getElementById('l_header')); // 移动端导航栏
+  volantis.dom.search = volantis.dom.$(document.querySelector('#l_header .m_search')); // 搜索框 桌面端 移动端 1个
+  volantis.dom.mPhoneList = volantis.dom.$(document.querySelectorAll('#l_header .m-phone .list-v')); //  手机端 子菜单 多个
+});
+/******************************************************************************/
+</script><script>volantis.debug = false;
+volantis.GLOBAL_CONFIG = {"root":"/","debug":false,"default":{"avatar":"/img/placeholder/3442075.svg","link":"/img/placeholder/8f277b4ee0ecd.svg","cover":"/img/placeholder/76b86c0226ffd.svg","image":"/img/placeholder/2659360.svg","image_onerror":"/img/placeholder/2659360.svg"},"scroll_behavior":"smooth","cdn":{"jquery":"/js/vendor/jquery.min.js","izitoast_css":"/css/vendor/iziToast.min.css","izitoast_js":"/js/vendor/iziToast.min.js","fancybox_css":"/css/vendor/fancybox.css","fancybox_js":"/js/vendor/fancybox.umd.js"},"sidebar":{"webinfo":{"lastupd":{"enable":false,"friendlyShow":true},"runtime":{"data":"","unit":""}}},"plugins":{"message":{"enable":true,"icon":{"default":"fa-solid fa-info-circle light-blue","quection":"fa-solid fa-question-circle light-blue"},"time":{"default":5000,"quection":20000},"position":"topRight"}},"tag_plugins":{"chat":""},"search":{"dataPath":"/content.json"},"languages":{"search":{"hits_empty":"找不到您查询的内容：${query}","hits_stats":"找到 ${hits} 条结果，用时 ${time} 毫秒","normal":"输入关键词搜索","hits_found":"找到 ${totalResults} 个相关结果","history":"搜索历史","no_history":"暂无搜索历史","clear_history":"清除历史","filter_all":"全部","filter_posts":"文章","filter_pages":"页面","filter_tags":"标签","searching":"搜索中...","placeholder_search":"搜索文章、标签或分类...","label_posts":"文章","label_pages":"页面","label_tags":"标签","no_title":"无标题","config_invalid":"搜索配置无效，请检查设置。"}}};
+volantis.GLOBAL_CONFIG.lastupdate = new Date(0);</script></head><body itemscope itemtype="http://schema.org/WebPage"><header itemscope itemtype="http://schema.org/WPHeader" id="l_header" class="l_header auto shadow floatable blur show"><div class="container"><div id="wrapper"><div class="nav-sub"><p class="title"></p><ul class="switcher nav-list-h m-phone" id="pjax-header-nav-list"><li><a id="s-toc" class="s-toc fa-solid fa-list fa-fw" target="_self" title="toc"></a></li></ul></div><div class="nav-main"><a class="title flat-box" target="_self" href="/"><img no-lazy alt="logo" class="logo" src="/img/favicon.png">Afreto&#39;s blog</a><div class="menu navigation"><ul class="nav-list-h m-pc"><li><a class="menuitem flat-box faa-parent animated-hover" href="/" title="博客" active-action="action-home"><i class="fa-solid fa-rss fa-fw"></i>博客</a></li><li><a class="menuitem flat-box faa-parent animated-hover" href="/tags/" title="标签" active-action="action-tags"><i class="fa-solid fa-tags fa-fw"></i>标签</a></li><li><a class="menuitem flat-box faa-parent animated-hover" href="/archives/" title="归档" active-action="action-archives"><i class="fa-solid fa-archive fa-fw"></i>归档</a></li><li><a class="menuitem flat-box faa-parent animated-hover" href="/about/" title="关于" active-action="action-about"><i class="fa-solid fa-info-circle fa-fw"></i>关于</a></li><li><a class="menuitem flat-box header toggle-mode-btn"><i class="fa-solid fa-circle-half-stroke fa-fw"></i>昼夜</a></li></ul></div><div class="m_search"><form name="searchform" class="form u-search-form"><i class="icon fa-solid fa-search fa-fw"></i><input type="text" class="input u-search-input" placeholder="Search..."></form></div><ul class="switcher nav-list-h m-phone"><li><a class="s-search fa-solid fa-search fa-fw" target="_self" title="search"></a></li><li><a class="s-menu fa-solid fa-bars fa-fw" target="_self" title="menu"></a><ul class="menu-phone list-v navigation white-box"><li><a class="menuitem flat-box faa-parent animated-hover" href="/" title="博客" active-action="action-home"><i class="fa-solid fa-rss fa-fw"></i>博客</a></li><li><a class="menuitem flat-box faa-parent animated-hover" href="/tags/" title="标签" active-action="action-tags"><i class="fa-solid fa-tags fa-fw"></i>标签</a></li><li><a class="menuitem flat-box faa-parent animated-hover" href="/archives/" title="归档" active-action="action-archives"><i class="fa-solid fa-archive fa-fw"></i>归档</a></li><li><a class="menuitem flat-box faa-parent animated-hover" href="/about/" title="关于" active-action="action-about"><i class="fa-solid fa-info-circle fa-fw"></i>关于</a></li><li><a class="menuitem flat-box header toggle-mode-btn"><i class="fa-solid fa-circle-half-stroke fa-fw"></i>昼夜</a></li></ul></li></ul></div></div></div></header><div id="l_body"><div id="l_cover"></div><div id="safearea"><div class="body-wrapper"><div id="l_main" class="l_main"><article itemscope itemtype="http://schema.org/Article" class="article post white-box reveal md shadow floatable blur article-type-post" id="post"><link itemprop="mainEntityOfPage" href="https://blog.afreto.top/2019/06/26/vim-%E7%9C%9F%E7%9A%84%E6%98%AF%E5%A4%AA%E5%A5%BD%E7%94%A8%E4%BA%86/"><span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization"><meta itemprop="name" content="Afreto&#39;s blog"></span><div class="article-meta" id="top"><h1 class="title allow-select" itemprop="name headline">vim handbook</h1><div class="new-meta-box"><div class="new-meta-item author" itemprop="author" itemscope itemtype="http://schema.org/Person"><a itemprop="url" class="author" href="/" rel="nofollow" alt="author"><img itemprop="image" src="https://github.com/afret0.png" alt="author"><p itemprop="name">Afreto</p></a></div><div class="new-meta-item date" itemprop="dateCreated datePublished" datetime="2019-06-26T07:14:36.000Z"><a class="notlink"><i class="fa-solid fa-calendar-alt fa-fw" aria-hidden="true"></i><p>发布于：2019年6月26日</p></a></div></div></div><div id="layoutHelper-page-plugins"></div><div id="post-body" itemprop="articleBody"><p>差那么点意思啊</p>
+<!--more-->
+<p><a href="https://www.imooc.com/video/19453" target="_blank" rel="noopener">参考教程</a>
+<a href="https://yianwillis.github.io/vimcdoc/doc/usr_03.html#usr_03.txt" target="_blank" rel="noopener">参考教程</a></p>
+<h1 id="记个终端的"><a href="#记个终端的" class="headerlink" title="记个终端的"></a>记个终端的</h1>
+<pre><code class="language-bash">ctrl + b 前移光标
+ctrl + f 后移光标
+</code></pre>
+<h1 id="词移动"><a href="#词移动" class="headerlink" title="词移动"></a>词移动</h1>
+<h2 id="w"><a href="#w" class="headerlink" title="w"></a>w</h2>
+<p>&quot;w&quot; 移动到下一个单词的词首</p>
+<pre><code>    This is a line with example text 
       x--&gt;--&gt;-&gt;-----------------&gt;
        w  w  w    3w
 </code></pre>
-<h2 id="b"><a href="#b" class="headerlink" title="b"></a>b</h2><p>“b” 命令向后移动到前一个词的词首</p>
-<pre><code class="hljs">    This is a line with example text 
+<h2 id="b"><a href="#b" class="headerlink" title="b"></a>b</h2>
+<p>&quot;b&quot; 命令向后移动到前一个词的词首</p>
+<pre><code>    This is a line with example text 
     &lt;----&lt;--&lt;-&lt;---------&lt;--x
        b   b b    2b      b
 </code></pre>
-<h2 id="e-ge"><a href="#e-ge" class="headerlink" title="e, ge"></a>e, ge</h2><p>“e” 命令可以移到下一个单词的词末<br>“ge” 则移动到前一个单词的末尾</p>
-<pre><code class="hljs">    This is a line with example text 
+<h2 id="e-ge"><a href="#e-ge" class="headerlink" title="e, ge"></a>e, ge</h2>
+<p>&quot;e&quot; 命令可以移到下一个单词的词末
+&quot;ge&quot; 则移动到前一个单词的末尾</p>
+<pre><code>    This is a line with example text 
        &lt;----&lt;----x----&gt;------------&gt;
        2ge   ge     e       2e
 </code></pre>
-<h1 id="移动到行首或行尾"><a href="#移动到行首或行尾" class="headerlink" title="移动到行首或行尾"></a>移动到行首或行尾</h1><p>“$” 命令把光标移动到当前行行尾</p>
-<p>“^” 命令把光标移动到一行的第一个非空字符</p>
-<p>“0” 命令 (零) 移到一行的第一个字符</p>
-<h1 id="移动到一个指定的字符"><a href="#移动到一个指定的字符" class="headerlink" title="移动到一个指定的字符"></a>移动到一个指定的字符</h1><p>“f” 代表 “Find” (寻找)</p>
-<p>“F” 命令用于向左查找</p>
-<pre><code class="hljs">    To err is human.  To really foul up you need a computer. 
+<h1 id="移动到行首或行尾"><a href="#移动到行首或行尾" class="headerlink" title="移动到行首或行尾"></a>移动到行首或行尾</h1>
+<p>&quot;$&quot; 命令把光标移动到当前行行尾</p>
+<p>&quot;^&quot; 命令把光标移动到一行的第一个非空字符</p>
+<p>&quot;0&quot; 命令 (零) 移到一行的第一个字符</p>
+<h1 id="移动到一个指定的字符"><a href="#移动到一个指定的字符" class="headerlink" title="移动到一个指定的字符"></a>移动到一个指定的字符</h1>
+<p>&quot;f&quot; 代表 &quot;Find&quot; (寻找)</p>
+<p>&quot;F&quot; 命令用于向左查找</p>
+<pre><code>    To err is human.  To really foul up you need a computer. 
     ----------&gt;---------------&gt;
         fh           fy
 
@@ -277,23 +803,27 @@
               ---------------------&gt;
                        3fl
 </code></pre>
-<p>“t” 表示 “To” (到达)</p>
-<p>“Tx” 是这个命令的反向版本</p>
-<pre><code class="hljs">    To err is human.  To really foul up you need a computer. 
+<p>&quot;t&quot; 表示 &quot;To&quot; (到达)</p>
+<p>&quot;Tx&quot; 是这个命令的反向版本</p>
+<pre><code>    To err is human.  To really foul up you need a computer. 
                &lt;------------  -------------&gt;
                     Th              tn
 </code></pre>
-<p>这四个命令可以通过 “;” 命令重复，”,” 命令则用于反向重复。无论用哪个命令，光标<br>永远都不会移出当前行，哪怕这两行是连续的一个句子。</p>
-<h1 id="括号匹配"><a href="#括号匹配" class="headerlink" title="括号匹配"></a>括号匹配</h1><p>“%” 它能匹配一对括号</p>
-<p>如果光标在 “(“ 上，它移动到对应的 “)” 上，反之，如果它在 “)”<br>上，它移动到 “(“ 上</p>
-<pre><code class="hljs">                        %
+<p>这四个命令可以通过 &quot;;&quot; 命令重复，&quot;,&quot; 命令则用于反向重复。无论用哪个命令，光标
+永远都不会移出当前行，哪怕这两行是连续的一个句子。</p>
+<h1 id="括号匹配"><a href="#括号匹配" class="headerlink" title="括号匹配"></a>括号匹配</h1>
+<p>&quot;%&quot; 它能匹配一对括号</p>
+<p>如果光标在 &quot;(&quot; 上，它移动到对应的 &quot;)&quot; 上，反之，如果它在 &quot;)&quot;
+上，它移动到 &quot;(&quot; 上</p>
+<pre><code>                        %
                      &lt;-----&gt;
             if (a == (b * c) / d) 
                &lt;----------------&gt;
                         %
 </code></pre>
-<h1 id="移动到指定的行"><a href="#移动到指定的行" class="headerlink" title="移动到指定的行"></a>移动到指定的行</h1><p>“G” 命令加上一个计数前缀这个命令可以把你送到指定的行</p>
-<pre><code class="hljs">   |   first line of a file   ^
+<h1 id="移动到指定的行"><a href="#移动到指定的行" class="headerlink" title="移动到指定的行"></a>移动到指定的行</h1>
+<p>&quot;G&quot; 命令加上一个计数前缀这个命令可以把你送到指定的行</p>
+<pre><code>   |   first line of a file   ^
         |   text text text text    |
         |   text text text text    |  gg
     7G  |   text text text text    |
@@ -304,9 +834,9 @@
             text text text text    |
             last line of a file    V
 </code></pre>
-<p>“%” 命令, “50％” 移动到文件的中间,”90%” 移到差不多结尾的位置</p>
-<p>移动到视野之内的一行,”H” 表示 Home (头)，”M” 表示 Middle (中) 而 “L” 表示 Last (尾)</p>
-<pre><code class="hljs">                    +---------------------------+
+<p>&quot;%&quot; 命令, &quot;50％&quot; 移动到文件的中间,&quot;90%&quot; 移到差不多结尾的位置</p>
+<p>移动到视野之内的一行,&quot;H&quot; 表示 Home (头)，&quot;M&quot; 表示 Middle (中) 而 &quot;L&quot; 表示 Last (尾)</p>
+<pre><code>                    +---------------------------+
             H --&gt;   | text sample text          |
                     | sample text               |
                     | text sample text          |
@@ -318,9 +848,10 @@
             L --&gt;   | text sample text          |
                     +---------------------------+
 </code></pre>
-<h1 id="滚屏"><a href="#滚屏" class="headerlink" title="滚屏"></a>滚屏</h1><p>CTRL-U 命令向下滚动半屏</p>
+<h1 id="滚屏"><a href="#滚屏" class="headerlink" title="滚屏"></a>滚屏</h1>
+<p>CTRL-U 命令向下滚动半屏</p>
 <p>CTRL-D 命令把视窗向下移动半屏</p>
-<pre><code class="hljs">                               +----------------+
+<pre><code>                               +----------------+
                                    | some text      |
                                    | some text      |
                                    | some text      |
@@ -339,103 +870,149 @@
                                    +----------------+
 </code></pre>
 <p>每次滚一行的命令是 CTRL-E (上滚) 和 CTRL-Y (下滚)</p>
-<p>“zz” 命令,光标所在行处于屏幕的中间</p>
-<p>“zt” 把光标所在行移动到屏幕的顶部</p>
-<p>“zb” 则移动到屏幕的底部</p>
-<h1 id="简单查找"><a href="#简单查找" class="headerlink" title="简单查找"></a>简单查找</h1><p>查找命令是 “&#x2F;String”</p>
-<p>要查找单词 “include”，使用如下命令: </p>
-<pre><code class="hljs">    /include
+<p>&quot;zz&quot; 命令,光标所在行处于屏幕的中间</p>
+<p>&quot;zt&quot; 把光标所在行移动到屏幕的顶部</p>
+<p>&quot;zb&quot; 则移动到屏幕的底部</p>
+<h1 id="简单查找"><a href="#简单查找" class="headerlink" title="简单查找"></a>简单查找</h1>
+<p>查找命令是 &quot;/String&quot;</p>
+<p>要查找单词 &quot;include&quot;，使用如下命令:</p>
+<pre><code>    /include
 </code></pre>
-<p>要查找下一个匹配可以使用 “n” 命令</p>
-<p>查找光标后的第一个 #include: </p>
-<pre><code class="hljs">    /#include
+<p>要查找下一个匹配可以使用 &quot;n&quot; 命令</p>
+<p>查找光标后的第一个 #include:</p>
+<pre><code>    /#include
 </code></pre>
-<p>“?” 命令功能与 “&#x2F;“ 的功能类似，但进行反方向查找: </p>
-<pre><code class="hljs">    ?word
+<p>&quot;?&quot; 命令功能与 &quot;/&quot; 的功能类似，但进行反方向查找:</p>
+<pre><code>    ?word
 </code></pre>
-<p>“N” 命令在反方向重复前一次查找,因此，在 “&#x2F;“ 命令后执行 “N” 命令是反向查找，在<br>“?” 命令后执行 “N” 命令是正向查找。</p>
-<h2 id="历-史-记-录"><a href="#历-史-记-录" class="headerlink" title="历 史 记 录"></a>历 史 记 录</h2><p>假设你执行了三个查找命令: </p>
-<pre><code class="hljs">    /one
+<p>&quot;N&quot; 命令在反方向重复前一次查找,因此，在 &quot;/&quot; 命令后执行 &quot;N&quot; 命令是反向查找，在
+&quot;?&quot; 命令后执行 &quot;N&quot; 命令是正向查找。</p>
+<h2 id="历-史-记-录"><a href="#历-史-记-录" class="headerlink" title="历 史 记 录"></a>历 史 记 录</h2>
+<p>假设你执行了三个查找命令:</p>
+<pre><code>    /one
     /two
     /three
 </code></pre>
-<p>现在，让我们输入 “&#x2F;“ 启动一次查找，但先不按下回车键。现在按 <Up> (上箭头)，Vim<br>把 “&#x2F;three” 放到你的命令行上。回车就会从当前位置查找 “three”。如果你不回车，继<br>续按 <Up>，Vim 转而显示 “&#x2F;two”，而下一次 <Up> 变成 “&#x2F;one”。<br>    你还可以用 <Down> 命令在历史记录中反向查找。</p>
-<h2 id="在-文-本-中-查-找-一-个-单-词"><a href="#在-文-本-中-查-找-一-个-单-词" class="headerlink" title="在 文 本 中 查 找 一 个 单 词"></a>在 文 本 中 查 找 一 个 单 词</h2><p>把光标移到那个单词下面使用 “*” 命令。Vim 会取得光标上的<br>单词并把它作为被查找的字符串</p>
-<p> “#” 命令在反向完成相同的功能。你可以在命令前加一个计数: “3*” 查找光标下单<br>词第三次出现的地方。</p>
-<h2 id="查-找-整-个-单-词"><a href="#查-找-整-个-单-词" class="headerlink" title="查 找 整 个 单 词"></a>查 找 整 个 单 词</h2><p>找到以 “the” 结尾的单词</p>
-<p>  <code>/the\&gt;</code></p>
-<p>“&gt;“ 是一个特殊的记号，表示只匹配单词末尾。类似地，”&lt;“ 只匹配单词的开头。<br>这样，要匹配一个完整的单词 “the”，只需: </p>
+<p>现在，让我们输入 &quot;/&quot; 启动一次查找，但先不按下回车键。现在按 <Up> (上箭头)，Vim
+把 &quot;/three&quot; 放到你的命令行上。回车就会从当前位置查找 &quot;three&quot;。如果你不回车，继
+续按 <Up>，Vim 转而显示 &quot;/two&quot;，而下一次 <Up> 变成 &quot;/one&quot;。
+你还可以用 <Down> 命令在历史记录中反向查找。</p>
+<h2 id="在-文-本-中-查-找-一-个-单-词"><a href="#在-文-本-中-查-找-一-个-单-词" class="headerlink" title="在 文 本 中 查 找 一 个 单 词"></a>在 文 本 中 查 找 一 个 单 词</h2>
+<p>把光标移到那个单词下面使用 &quot;*&quot; 命令。Vim 会取得光标上的
+单词并把它作为被查找的字符串</p>
+<p>&quot;#&quot; 命令在反向完成相同的功能。你可以在命令前加一个计数: &quot;3*&quot; 查找光标下单
+词第三次出现的地方。</p>
+<h2 id="查-找-整-个-单-词"><a href="#查-找-整-个-单-词" class="headerlink" title="查 找 整 个 单 词"></a>查 找 整 个 单 词</h2>
+<p>找到以 &quot;the&quot; 结尾的单词</p>
+<p><code>/the\&gt;</code></p>
+<p>&quot;&gt;&quot; 是一个特殊的记号，表示只匹配单词末尾。类似地，&quot;&lt;&quot; 只匹配单词的开头。
+这样，要匹配一个完整的单词 &quot;the&quot;，只需:</p>
 <p><code>/\&lt;the\&gt;</code></p>
-<h2 id="高-亮-匹-配"><a href="#高-亮-匹-配" class="headerlink" title="高 亮 匹 配"></a>高 亮 匹 配</h2><p>变量 “nr”。你可以把光标移到 “nr” 下用 “*” 命令，然后用 n 命令一个个遍历</p>
+<h2 id="高-亮-匹-配"><a href="#高-亮-匹-配" class="headerlink" title="高 亮 匹 配"></a>高 亮 匹 配</h2>
+<p>变量 &quot;nr&quot;。你可以把光标移到 &quot;nr&quot; 下用 &quot;*&quot; 命令，然后用 n 命令一个个遍历</p>
 <p><code>:set hlsearch</code></p>
 <p><code>:set nohlsearch</code></p>
-<h1 id="使用标记"><a href="#使用标记" class="headerlink" title="使用标记"></a>使用标记</h1><p>当你用 “G” 命令跳到另一个地方，Vim 会记住你从什么地方跳过去的。这个位置成为一<br>个标记，要回到原来的地方，使用如下命令: </p>
-<pre><code class="hljs">    ``
+<h1 id="使用标记"><a href="#使用标记" class="headerlink" title="使用标记"></a>使用标记</h1>
+<p>当你用 &quot;G&quot; 命令跳到另一个地方，Vim 会记住你从什么地方跳过去的。这个位置成为一
+个标记，要回到原来的地方，使用如下命令:</p>
+<pre><code>    ``
 </code></pre>
-<h2 id="有-名-字-的-标-记"><a href="#有-名-字-的-标-记" class="headerlink" title="有 名 字 的 标 记"></a>有 名 字 的 标 记</h2><p>命令 “ma” 用 a 标记当前的光标位置</p>
+<h2 id="有-名-字-的-标-记"><a href="#有-名-字-的-标-记" class="headerlink" title="有 名 字 的 标 记"></a>有 名 字 的 标 记</h2>
+<p>命令 &quot;ma&quot; 用 a 标记当前的光标位置</p>
 <p>你可以在文本中使用 26 个标记 (a 到 z)</p>
-<p>要跳到一个你定义的标记，可以使用命令 &#96;{mark}，这里 {mark} 是指定义标记的那<br>个字母。所以，移到标记 a 的命令是: </p>
-<pre><code class="hljs">    `a
+<p>要跳到一个你定义的标记，可以使用命令 `{mark}，这里 {mark} 是指定义标记的那
+个字母。所以，移到标记 a 的命令是:</p>
+<pre><code>    `a
 </code></pre>
-<p>取得所有的标记的列表<br>:marks</p>
+<p>取得所有的标记的列表
+:marks</p>
 <p>你会注意到有一些特殊的标记，包括:</p>
-<pre><code class="hljs">    &#39;       跳转前的光标位置
+<pre><code>    '       跳转前的光标位置
     &quot;       最后编辑的光标位置
     [       最后修改的开始位置
     ]       最后修改的结束位置
 </code></pre>
-<h1 id="快-捷-键"><a href="#快-捷-键" class="headerlink" title="快 捷 键"></a>快 捷 键</h1><p>有些操作符 - 动作命令由于经常被使用，所以被设置为单字符命令:</p>
-<pre><code class="hljs">    x  表示  dl  (删除当前光标下的字符)
+<h1 id="快-捷-键"><a href="#快-捷-键" class="headerlink" title="快 捷 键"></a>快 捷 键</h1>
+<p>有些操作符 - 动作命令由于经常被使用，所以被设置为单字符命令:</p>
+<pre><code>    x  表示  dl  (删除当前光标下的字符)
     X  表示  dh  (删除光标左边的字符)
     D  表示  d$  (删除到行尾)
     C  表示  c$  (修改到行尾)
     s  表示  cl  (修改一个字符)
     S  表示  cc  (修改一整行)
 </code></pre>
-<h1 id="替-换-单-个-字-符"><a href="#替-换-单-个-字-符" class="headerlink" title="替 换 单 个 字 符"></a>替 换 单 个 字 符</h1><p>“r” 命令不是操作符。它只是等你输入一个字符然后用这个字符替换当前光标上的字符</p>
-<p>你可以用 “cl” 命令或者 “s” 命令完成相同的功能，但 “r” 命令不需要使用 <Esc> 退<br>出插入状态:<br>        there is somerhing grong here<br>        rT           rt    rw</p>
-<pre><code class="hljs">    There is something wrong here 
+<h1 id="替-换-单-个-字-符"><a href="#替-换-单-个-字-符" class="headerlink" title="替 换 单 个 字 符"></a>替 换 单 个 字 符</h1>
+<p>&quot;r&quot; 命令不是操作符。它只是等你输入一个字符然后用这个字符替换当前光标上的字符</p>
+<p>你可以用 &quot;cl&quot; 命令或者 &quot;s&quot; 命令完成相同的功能，但 &quot;r&quot; 命令不需要使用 <Esc> 退
+出插入状态:
+there is somerhing grong here
+rT           rt    rw</p>
+<pre><code>    There is something wrong here 
 </code></pre>
-<h1 id="可视模式"><a href="#可视模式" class="headerlink" title="可视模式"></a>可视模式</h1><p>用 “v” 命令启动可视模式</p>
-<p>如果你想对整行做操作，可以使用 “V” 命令来启动可视模式</p>
-<p>如果你在可视模式下选中了一些文字，然后你又发现你需要改变被选择的文字的另一端，<br>用 “o” 命令即可 (提示: “o” 表示 other end)，光标会移动到被选中文字的另一端，现<br>在你可以移动光标去改变选中文字的开始点了。再按 “o” 光标还会回到另一端。</p>
-<p>当使用列块可视模式的时候，你会有四个角，”o” 只是把你移到对角上。而用 “O” 则能<br>移到同一行的另一个角上。</p>
-<h1 id="daw"><a href="#daw" class="headerlink" title="daw"></a>daw</h1><p>“daw” 的 “d” 是删除操作符。”aw” 是一个文本对象。提示: “aw” 表示 “A Word” (一个<br>单词)，这样，”daw” 就是 “Delete A Word” (删除一个单词)。确切地说，该单词后的空<br>格字符也被删除掉了 (或者如果在行尾的话，单词前的空格字符)。</p>
-<h1 id="编辑另一个文件"><a href="#编辑另一个文件" class="headerlink" title="编辑另一个文件"></a>编辑另一个文件</h1><p><code>:edit foo.txt</code></p>
-<h1 id="文件列表"><a href="#文件列表" class="headerlink" title="文件列表"></a>文件列表</h1><p>你可以在启动 Vim 的时候指定一堆文件。例如:</p>
-<pre><code class="hljs">    vim one.c two.c three.c
+<h1 id="可视模式"><a href="#可视模式" class="headerlink" title="可视模式"></a>可视模式</h1>
+<p>用 &quot;v&quot; 命令启动可视模式</p>
+<p>如果你想对整行做操作，可以使用 &quot;V&quot; 命令来启动可视模式</p>
+<p>如果你在可视模式下选中了一些文字，然后你又发现你需要改变被选择的文字的另一端，
+用 &quot;o&quot; 命令即可 (提示: &quot;o&quot; 表示 other end)，光标会移动到被选中文字的另一端，现
+在你可以移动光标去改变选中文字的开始点了。再按 &quot;o&quot; 光标还会回到另一端。</p>
+<p>当使用列块可视模式的时候，你会有四个角，&quot;o&quot; 只是把你移到对角上。而用 &quot;O&quot; 则能
+移到同一行的另一个角上。</p>
+<h1 id="daw"><a href="#daw" class="headerlink" title="daw"></a>daw</h1>
+<p>&quot;daw&quot; 的 &quot;d&quot; 是删除操作符。&quot;aw&quot; 是一个文本对象。提示: &quot;aw&quot; 表示 &quot;A Word&quot; (一个
+单词)，这样，&quot;daw&quot; 就是 &quot;Delete A Word&quot; (删除一个单词)。确切地说，该单词后的空
+格字符也被删除掉了 (或者如果在行尾的话，单词前的空格字符)。</p>
+<h1 id="编辑另一个文件"><a href="#编辑另一个文件" class="headerlink" title="编辑另一个文件"></a>编辑另一个文件</h1>
+<p><code>:edit foo.txt</code></p>
+<h1 id="文件列表"><a href="#文件列表" class="headerlink" title="文件列表"></a>文件列表</h1>
+<p>你可以在启动 Vim 的时候指定一堆文件。例如:</p>
+<pre><code>    vim one.c two.c three.c
 </code></pre>
-<p>这个命令启动 Vim 并告诉它你要编辑三个文件。Vim 只显示第一个。等你编辑完第一个<br>以后，用如下命令可以编辑第二个:</p>
-<pre><code class="hljs">    :next
+<p>这个命令启动 Vim 并告诉它你要编辑三个文件。Vim 只显示第一个。等你编辑完第一个
+以后，用如下命令可以编辑第二个:</p>
+<pre><code>    :next
 </code></pre>
-<p>如果你在当前文件中有未保存的修改，你会得到一个错误信息而无法编辑下一个文件。这<br>个问题与前一节执行 “:edit” 命令的问题相同。要放弃当前修改:</p>
-<pre><code class="hljs">    :next!
+<p>如果你在当前文件中有未保存的修改，你会得到一个错误信息而无法编辑下一个文件。这
+个问题与前一节执行 &quot;:edit&quot; 命令的问题相同。要放弃当前修改:</p>
+<pre><code>    :next!
 </code></pre>
 <p>但大多数情况下，你需要保存当前文件再进入下一个。这里有一个特殊的命令:</p>
-<pre><code class="hljs">    :wnext
+<pre><code>    :wnext
 </code></pre>
 <p>这相当于执行了两个命令:</p>
-<pre><code class="hljs">    :write
+<pre><code>    :write
     :next
 </code></pre>
-<h1 id="从一个文件跳到另一个文件"><a href="#从一个文件跳到另一个文件" class="headerlink" title="从一个文件跳到另一个文件"></a>从一个文件跳到另一个文件</h1><p>要在两个文件间快速跳转，按 CTRL-^ (美式英语键盘中 ^ 6 的上面)</p>
-<h1 id="文件标记"><a href="#文件标记" class="headerlink" title="文件标记"></a>文件标记</h1><p>在  03.10  一节，我们介绍过使用 “mx” 命令在文件中增加标记，那只在一个文件中有<br>效。如果你编辑另一个文件并在那里加了标记，这些标记都是这个文件专用的。这样，每<br>个文件都有一个自己的标记集，并只能在该文件中使用。<br>    到此为止，我们都用小写字母的标记。实际上还可以使用大写字母标记，这种标记是<br>全局的，它们可以在任何文件中使用。例如，你在编辑一个文件 “foo.txt”。在文件的中<br>间 (50%) 并建立一个 J 标记 (J 表示甲):</p>
-<pre><code class="hljs">    50%mJ
+<h1 id="从一个文件跳到另一个文件"><a href="#从一个文件跳到另一个文件" class="headerlink" title="从一个文件跳到另一个文件"></a>从一个文件跳到另一个文件</h1>
+<p>要在两个文件间快速跳转，按 CTRL-^ (美式英语键盘中 ^ 6 的上面)</p>
+<h1 id="文件标记"><a href="#文件标记" class="headerlink" title="文件标记"></a>文件标记</h1>
+<p>在  03.10  一节，我们介绍过使用 &quot;mx&quot; 命令在文件中增加标记，那只在一个文件中有
+效。如果你编辑另一个文件并在那里加了标记，这些标记都是这个文件专用的。这样，每
+个文件都有一个自己的标记集，并只能在该文件中使用。
+到此为止，我们都用小写字母的标记。实际上还可以使用大写字母标记，这种标记是
+全局的，它们可以在任何文件中使用。例如，你在编辑一个文件 &quot;foo.txt&quot;。在文件的中
+间 (50%) 并建立一个 J 标记 (J 表示甲):</p>
+<pre><code>    50%mJ
 </code></pre>
-<p>现在编辑文件 “bar.txt” 并在文件的最后一行放一个标记 Y (Y 表示乙):</p>
-<pre><code class="hljs">    GmY
+<p>现在编辑文件 &quot;bar.txt&quot; 并在文件的最后一行放一个标记 Y (Y 表示乙):</p>
+<pre><code>    GmY
 </code></pre>
-<p>现在你可以使用 “<code>J&quot; 命令跳回到 foo.txt 的中间。或者在另一个文件中输入 &quot;</code>Y” 跳<br>回到 bar.txt 的末尾。</p>
-<p>文件标记会被一直记住直到被重新定义。这样，你可以在一个文件中留下一个标记，然后<br>任意做一段时间的编辑，最后用这个标记跳回去。<br>    让文件标记符和对应的位置建立一些关系常常是很有用的。例如，用 H 表示头文件<br>(Head File)，M 表示 Makefile 而 C 表示 C 的代码文件。</p>
-<p>要知道一个标记在什么地方，在 “:marks” 命令中加上标记名作为参数即可:</p>
-<pre><code class="hljs">    :marks M
+<p>现在你可以使用 &quot;<code>J&quot; 命令跳回到 foo.txt 的中间。或者在另一个文件中输入 &quot;</code>Y&quot; 跳
+回到 bar.txt 的末尾。</p>
+<p>文件标记会被一直记住直到被重新定义。这样，你可以在一个文件中留下一个标记，然后
+任意做一段时间的编辑，最后用这个标记跳回去。
+让文件标记符和对应的位置建立一些关系常常是很有用的。例如，用 H 表示头文件
+(Head File)，M 表示 Makefile 而 C 表示 C 的代码文件。</p>
+<p>要知道一个标记在什么地方，在 &quot;:marks&quot; 命令中加上标记名作为参数即可:</p>
+<pre><code>    :marks M
 </code></pre>
 <p>你还可以带多个参数:</p>
-<pre><code class="hljs">    :marks MCP
+<pre><code>    :marks MCP
 </code></pre>
 <p>别忘了你还可以 CTRL-O 和 CTRL-I 在整个跳转序列中前后跳转。</p>
-<h1 id="分割窗口"><a href="#分割窗口" class="headerlink" title="分割窗口"></a>分割窗口</h1><h2 id="水平分割"><a href="#水平分割" class="headerlink" title="水平分割"></a>水平分割</h2><p><code>:split</code>命令把屏幕分解成两个窗口并把光标置于上面的窗口中:</p>
-<pre><code class="hljs">    +----------------------------------+
+<h1 id="分割窗口"><a href="#分割窗口" class="headerlink" title="分割窗口"></a>分割窗口</h1>
+<h2 id="水平分割"><a href="#水平分割" class="headerlink" title="水平分割"></a>水平分割</h2>
+<p><code>:split</code>命令把屏幕分解成两个窗口并把光标置于上面的窗口中:</p>
+<pre><code>    +----------------------------------+
     |/* file one.c */                  |
     |~                                 |
     |~                                 |
@@ -447,14 +1024,15 @@
     +----------------------------------+
 </code></pre>
 <p>CTRL-W w 命令可以用于在窗口间跳转</p>
-<h2 id="垂直分割"><a href="#垂直分割" class="headerlink" title="垂直分割"></a>垂直分割</h2><p>要在窗口左边打开新窗口，用这个命令:</p>
-<pre><code class="hljs">    :vsplit
+<h2 id="垂直分割"><a href="#垂直分割" class="headerlink" title="垂直分割"></a>垂直分割</h2>
+<p>要在窗口左边打开新窗口，用这个命令:</p>
+<pre><code>    :vsplit
 </code></pre>
 <p>或者</p>
-<pre><code class="hljs">    :vsplit two.c
+<pre><code>    :vsplit two.c
 </code></pre>
 <p>这个命令的结果如下:</p>
-<pre><code class="hljs">    +--------------------------------------+
+<pre><code>    +--------------------------------------+
     |/* file two.c */   |/* file one.c */  |
     |~                  |~                 |
     |~                  |~                 |
@@ -463,30 +1041,35 @@
     |                                      |
     +--------------------------------------+
 </code></pre>
-<p>还有一个 “vnew” 命令，用于打开一个垂直分割的新窗口。还有一种方法是:</p>
-<pre><code class="hljs">    :vertical new
+<p>还有一个 &quot;vnew&quot; 命令，用于打开一个垂直分割的新窗口。还有一种方法是:</p>
+<pre><code>    :vertical new
 </code></pre>
-<h2 id="用另一个文件分割窗口"><a href="#用另一个文件分割窗口" class="headerlink" title="用另一个文件分割窗口"></a>用另一个文件分割窗口</h2><p><code>:split two.c</code></p>
+<h2 id="用另一个文件分割窗口"><a href="#用另一个文件分割窗口" class="headerlink" title="用另一个文件分割窗口"></a>用另一个文件分割窗口</h2>
+<p><code>:split two.c</code></p>
 <p>要打开窗口编辑一个新文件，可以使用如下命令:</p>
-<pre><code class="hljs">    :new
+<pre><code>    :new
 </code></pre>
-<p>你可以重复使用 “:split” 和 “:new” 命令建立任意多的窗口。</p>
-<h2 id="关-闭-窗-口"><a href="#关-闭-窗-口" class="headerlink" title="关 闭 窗 口"></a>关 闭 窗 口</h2><p>以下命令用于关闭窗口:</p>
-<pre><code class="hljs">    :close
+<p>你可以重复使用 &quot;:split&quot; 和 &quot;:new&quot; 命令建立任意多的窗口。</p>
+<h2 id="关-闭-窗-口"><a href="#关-闭-窗-口" class="headerlink" title="关 闭 窗 口"></a>关 闭 窗 口</h2>
+<p>以下命令用于关闭窗口:</p>
+<pre><code>    :close
 </code></pre>
-<h3 id="关-闭-所-有-其-它-窗-口"><a href="#关-闭-所-有-其-它-窗-口" class="headerlink" title="关 闭 所 有 其 它 窗 口"></a>关 闭 所 有 其 它 窗 口</h3><p>如果你已经打开了一整套窗口，但现在只想编辑其中一个，如下命令可以完成这个功能:</p>
-<pre><code class="hljs">    :only
+<h3 id="关-闭-所-有-其-它-窗-口"><a href="#关-闭-所-有-其-它-窗-口" class="headerlink" title="关 闭 所 有 其 它 窗 口"></a>关 闭 所 有 其 它 窗 口</h3>
+<p>如果你已经打开了一整套窗口，但现在只想编辑其中一个，如下命令可以完成这个功能:</p>
+<pre><code>    :only
 </code></pre>
-<h2 id="窗口大小"><a href="#窗口大小" class="headerlink" title="窗口大小"></a>窗口大小</h2><p>要扩大窗口:</p>
-<pre><code class="hljs">    CTRL-W +
+<h2 id="窗口大小"><a href="#窗口大小" class="headerlink" title="窗口大小"></a>窗口大小</h2>
+<p>要扩大窗口:</p>
+<pre><code>    CTRL-W +
 </code></pre>
 <p>要缩小窗口:</p>
-<pre><code class="hljs">    CTRL-W -
+<pre><code>    CTRL-W -
 </code></pre>
 <p>要把一个窗口设置为指定的高度，可以用这个命令:</p>
-<pre><code class="hljs">    &#123;height&#125;CTRL-W _
+<pre><code>    {height}CTRL-W _
 </code></pre>
-<h2 id="窗-口-间-跳-转"><a href="#窗-口-间-跳-转" class="headerlink" title="窗 口 间 跳 转"></a>窗 口 间 跳 转</h2><pre><code class="hljs">    CTRL-W h        跳转到左边的窗口
+<h2 id="窗-口-间-跳-转"><a href="#窗-口-间-跳-转" class="headerlink" title="窗 口 间 跳 转"></a>窗 口 间 跳 转</h2>
+<pre><code>    CTRL-W h        跳转到左边的窗口
     CTRL-W j        跳转到下面的窗口
     CTRL-W k        跳转到上面的窗口
     CTRL-W l        跳转到右边的窗口
@@ -494,29 +1077,36 @@
     CTRL-W t        跳转到最顶上的窗口
     CTRL-W b        跳转到最底下的窗口
 </code></pre>
-<h2 id="移动窗口"><a href="#移动窗口" class="headerlink" title="移动窗口"></a>移动窗口</h2><pre><code class="hljs">    CTRL-W K
+<h2 id="移动窗口"><a href="#移动窗口" class="headerlink" title="移动窗口"></a>移动窗口</h2>
+<pre><code>    CTRL-W K
     CTRL-W H        把当前窗口移到最左边
     CTRL-W J        把当前窗口移到最下边
     CTRL-W L        把当前窗口移到最右边
 </code></pre>
-<h2 id="对所有窗口执行命令"><a href="#对所有窗口执行命令" class="headerlink" title="对所有窗口执行命令"></a>对所有窗口执行命令</h2><pre><code class="hljs">    :qall
+<h2 id="对所有窗口执行命令"><a href="#对所有窗口执行命令" class="headerlink" title="对所有窗口执行命令"></a>对所有窗口执行命令</h2>
+<pre><code>    :qall
 </code></pre>
-<p>这表示 “quit all” (全部退出)。如果任何一个窗口没有存盘，Vim 都不会退出。同时光<br>标会自动跳到那个窗口，你可以用 “:write” 命令保存该文件或者 “:quit!” 放弃修改。</p>
+<p>这表示 &quot;quit all&quot; (全部退出)。如果任何一个窗口没有存盘，Vim 都不会退出。同时光
+标会自动跳到那个窗口，你可以用 &quot;:write&quot; 命令保存该文件或者 &quot;:quit!&quot; 放弃修改。</p>
 <p>如果你知道有窗口被改了，而你想全部保存，则执行如下命令:</p>
-<pre><code class="hljs">    :wall
+<pre><code>    :wall
 </code></pre>
-<p>这表示 “write all” (全部保存)。但实际上，它只会保存修改过的文件。Vim 知道保存<br>一个没有修改过的文件是没有意义的。<br>    另外，还有 “:qall” 和 “wall” 的组合命令:</p>
-<pre><code class="hljs">    :wqall
+<p>这表示 &quot;write all&quot; (全部保存)。但实际上，它只会保存修改过的文件。Vim 知道保存
+一个没有修改过的文件是没有意义的。
+另外，还有 &quot;:qall&quot; 和 &quot;wall&quot; 的组合命令:</p>
+<pre><code>    :wqall
 </code></pre>
-<p>这会保存所有修改过的文件并退出 Vim 。<br>   最后，下面的命令由于退出 Vim 并放弃所有修改:</p>
-<pre><code class="hljs">    :qall!
+<p>这会保存所有修改过的文件并退出 Vim 。
+最后，下面的命令由于退出 Vim 并放弃所有修改:</p>
+<pre><code>    :qall!
 </code></pre>
-<h1 id="用-vimdiff-显示文件差异"><a href="#用-vimdiff-显示文件差异" class="headerlink" title="用 vimdiff 显示文件差异"></a>用 vimdiff 显示文件差异</h1><pre><code class="hljs">在命令行中输入如下命令: (不是在 Vim 中)
+<h1 id="用-vimdiff-显示文件差异"><a href="#用-vimdiff-显示文件差异" class="headerlink" title="用 vimdiff 显示文件差异"></a>用 vimdiff 显示文件差异</h1>
+<pre><code>在命令行中输入如下命令: (不是在 Vim 中)
 
     vimdiff main.c~ main.c
 </code></pre>
 <p>Vim 会用垂直分割的方式打开两个文件。你只能看到你修改过的地方和上下几行的地方。</p>
-<pre><code class="hljs">     VV                   VV
+<pre><code>     VV                   VV
     +-----------------------------------------+
     |+ +--123 lines: /* a|+ +--123 lines: /* a|  &lt;- 折叠
     |  text              |  text              |
@@ -535,32 +1125,42 @@
     |                                         |
     +-----------------------------------------+
 </code></pre>
-<h1 id="改变大小写"><a href="#改变大小写" class="headerlink" title="改变大小写"></a>改变大小写</h1><p><code>~</code> 改变当前字母</p>
-<p>你手头有一个分节标题全部是小写的。你想把全部 “section” 改成大写的。这可以用<br>“gU” 操作符。先在第一列执行:</p>
-<pre><code class="hljs">                         gUw
+<h1 id="改变大小写"><a href="#改变大小写" class="headerlink" title="改变大小写"></a>改变大小写</h1>
+<p><code>~</code> 改变当前字母</p>
+<p>你手头有一个分节标题全部是小写的。你想把全部 &quot;section&quot; 改成大写的。这可以用
+&quot;gU&quot; 操作符。先在第一列执行:</p>
+<pre><code>                         gUw
     section header      ----&gt;      SECTION header
 </code></pre>
-<p>“gu” 的作用正好相反:</p>
-<pre><code class="hljs">                         guw
+<p>&quot;gu&quot; 的作用正好相反:</p>
+<pre><code>                         guw
     SECTION header      ----&gt;      section header
 </code></pre>
-<p>你还可以用 “g<del>“ 来交换大小写。所有这些命令都是操作符，所以它们可以用于 “动作”<br>命令，文本对象和可视模式。<br>    要让一个操作符作用于当前行，可以执行这个操作符两次。例如，”d” 是删除操作<br>符，所以删除一行就是 “dd”。相似地，”gugu” 使整一行变成小写。这可以缩成 “guu”。<br>“gUgU” 可以缩成 “gUU” 而 “g</del>g~” 则是 “g~~”。例如:</p>
-<pre><code class="hljs">                            g~~
+<p>你还可以用 &quot;g~&quot; 来交换大小写。所有这些命令都是操作符，所以它们可以用于 &quot;动作&quot;
+命令，文本对象和可视模式。
+要让一个操作符作用于当前行，可以执行这个操作符两次。例如，&quot;d&quot; 是删除操作
+符，所以删除一行就是 &quot;dd&quot;。相似地，&quot;gugu&quot; 使整一行变成小写。这可以缩成 &quot;guu&quot;。
+&quot;gUgU&quot; 可以缩成 &quot;gUU&quot; 而 &quot;g<del>g</del>&quot; 则是 &quot;g~~&quot;。例如:</p>
+<pre><code>                            g~~
     Some GIRLS have Fun    ----&gt;   sOME girls HAVE fUN 
 </code></pre>
-<h1 id="单词替换"><a href="#单词替换" class="headerlink" title="单词替换"></a>单词替换</h1><p>替换命令可以在全文中用一个单词替换另一个单词:</p>
-<pre><code class="hljs">    :%s/four/4/g
+<h1 id="单词替换"><a href="#单词替换" class="headerlink" title="单词替换"></a>单词替换</h1>
+<p>替换命令可以在全文中用一个单词替换另一个单词:</p>
+<pre><code>    :%s/four/4/g
 </code></pre>
-<p>“%” 范围前缀表示在所有行中执行替换。最后的 “g” 标记表示替换行中的所有匹配点。<br>    如果你有一个像 “thirtyfour” 这样的单词，上面的命令会出错。这种情况下，这<br>个单词会被替换成 “thirty4”。要解决这个问题，用 “&lt;“ 来指定匹配单词开头:</p>
-<pre><code class="hljs">    :%s/\&lt;four/4/g
+<p>&quot;%&quot; 范围前缀表示在所有行中执行替换。最后的 &quot;g&quot; 标记表示替换行中的所有匹配点。
+如果你有一个像 &quot;thirtyfour&quot; 这样的单词，上面的命令会出错。这种情况下，这
+个单词会被替换成 &quot;thirty4&quot;。要解决这个问题，用 &quot;&lt;&quot; 来指定匹配单词开头:</p>
+<pre><code>    :%s/\&lt;four/4/g
 </code></pre>
-<p>显然，这样在处理 “fourteen” 的时候还是会出错。用 “&gt;“ 来解决这个问题:</p>
-<pre><code class="hljs">    :%s/\&lt;four\&gt;/4/g
+<p>显然，这样在处理 &quot;fourteen&quot; 的时候还是会出错。用 &quot;&gt;&quot; 来解决这个问题:</p>
+<pre><code>    :%s/\&lt;four\&gt;/4/g
 </code></pre>
-<p>如果你在编码，你可能只想替换注释中的 “four”，而保留代码中的。由于这很难指定，<br>可以在替换命令中加一个 “c” 标记，这样，Vim 会在每次替换前提示你:</p>
-<pre><code class="hljs">    :%s/\&lt;four\&gt;/4/gc
+<p>如果你在编码，你可能只想替换注释中的 &quot;four&quot;，而保留代码中的。由于这很难指定，
+可以在替换命令中加一个 &quot;c&quot; 标记，这样，Vim 会在每次替换前提示你:</p>
+<pre><code>    :%s/\&lt;four\&gt;/4/gc
 </code></pre>
-<hr>
+<hr />
 <table>
 <thead>
 <tr>
@@ -570,13 +1170,15 @@
 <th>右</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>j</td>
 <td>k</td>
 <td>h</td>
 <td>l</td>
 </tr>
-</tbody></table>
+</tbody>
+</table>
 <table>
 <thead>
 <tr>
@@ -584,7 +1186,8 @@
 <th>操作</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>ddp</td>
 <td>交换上下行</td>
 </tr>
@@ -597,7 +1200,7 @@
 <td>跳到定义</td>
 </tr>
 <tr>
-<td>&#x2F;def</td>
+<td>/def</td>
 <td>跳到下个函数开始的地方</td>
 </tr>
 <tr>
@@ -608,467 +1211,344 @@
 <td></td>
 <td></td>
 </tr>
-</tbody></table>
-<h2 id="常用设置"><a href="#常用设置" class="headerlink" title="常用设置"></a>常用设置</h2><p>设置 syntax on</p>
+</tbody>
+</table>
+<h2 id="常用设置"><a href="#常用设置" class="headerlink" title="常用设置"></a>常用设置</h2>
+<p>设置 syntax on</p>
 <p>设置 行号 <code>set nu</code></p>
-<p>设置自动缩进 <code>set autoindent</code> </p>
+<p>设置自动缩进 <code>set autoindent</code></p>
 <p><code>:e!</code> 重新加载并且不保存文件</p>
-<h1 id="移动"><a href="#移动" class="headerlink" title="移动"></a>移动</h1><h2 id="基于单词的移动"><a href="#基于单词的移动" class="headerlink" title="基于单词的移动"></a>基于单词的移动</h2><figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs vim"><span class="hljs-keyword">w</span> (word) 下一个单词<br><span class="hljs-keyword">b</span> (back word) 移动回上一个单词<br></code></pre></td></tr></table></figure>
-
-<h2 id="行移动"><a href="#行移动" class="headerlink" title="行移动"></a>行移动</h2><figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs vim">:<span class="hljs-number">18</span> 移动光标到 <span class="hljs-number">18</span> 行<br><span class="hljs-number">14</span>G 移动到 <span class="hljs-number">14</span> 行<br><span class="hljs-number">0</span> 移动光标到行首<br>^ 移动到第一个非空白字符<br>$ 移动光标到行尾<br>g_ 移动到行尾非空白字符<br></code></pre></td></tr></table></figure>
-
-
-
-<h2 id="行间搜索移动"><a href="#行间搜索移动" class="headerlink" title="行间搜索移动"></a>行间搜索移动</h2><ul>
+<h1 id="移动"><a href="#移动" class="headerlink" title="移动"></a>移动</h1>
+<h2 id="基于单词的移动"><a href="#基于单词的移动" class="headerlink" title="基于单词的移动"></a>基于单词的移动</h2>
+<pre><code class="language-vim">w (word) 下一个单词
+b (back word) 移动回上一个单词
+</code></pre>
+<h2 id="行移动"><a href="#行移动" class="headerlink" title="行移动"></a>行移动</h2>
+<pre><code class="language-vim">:18 移动光标到 18 行
+14G 移动到 14 行
+0 移动光标到行首
+^ 移动到第一个非空白字符
+$ 移动光标到行尾
+g_ 移动到行尾非空白字符
+</code></pre>
+<h2 id="行间搜索移动"><a href="#行间搜索移动" class="headerlink" title="行间搜索移动"></a>行间搜索移动</h2>
+<ul>
 <li>使用 f{char} 可以移动到 char 字符上, t 移动到 char 前一个字符</li>
 <li>使用 ; 或 , 继续搜索下一个或上一个</li>
 </ul>
-<h2 id="单词移动"><a href="#单词移动" class="headerlink" title="单词移动"></a>单词移动</h2><p>word: 以非空白符分割的单词</p>
+<h2 id="单词移动"><a href="#单词移动" class="headerlink" title="单词移动"></a>单词移动</h2>
+<p>word: 以非空白符分割的单词</p>
 <p>WORD: 以空白符分割的单词</p>
 <ul>
-<li>w&#x2F;W 移动到下一个 word&#x2F;WORD 开头, e&#x2F;E 下一个 word&#x2F;WORD 尾</li>
-<li>b&#x2F;B 回到上一个 word&#x2F;WORD 开头</li>
+<li>w/W 移动到下一个 word/WORD 开头, e/E 下一个 word/WORD 尾</li>
+<li>b/B 回到上一个 word/WORD 开头</li>
 </ul>
-<h2 id="翻页"><a href="#翻页" class="headerlink" title="翻页"></a>翻页</h2><ul>
+<h2 id="翻页"><a href="#翻页" class="headerlink" title="翻页"></a>翻页</h2>
+<ul>
 <li>gg 移动到文件开头</li>
 <li>G 移动到文件结尾</li>
 <li>ctrl + O 返回到刚刚移动的位置</li>
-<li>H&#x2F;M&#x2F;L 跳转到屏幕的开头, 中间和 结尾</li>
+<li>H/M/L 跳转到屏幕的开头, 中间和 结尾</li>
 <li>ctrl + f, ctrl+u 上下翻页,</li>
 <li>zz 把屏幕放在中间</li>
 </ul>
-<h1 id="增"><a href="#增" class="headerlink" title="增"></a>增</h1><figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs vim"><span class="hljs-keyword">a</span>/A (<span class="hljs-keyword">append</span>)<br>i/I (<span class="hljs-keyword">insert</span>)<br><span class="hljs-keyword">o</span>/O (<span class="hljs-keyword">open</span> <span class="hljs-keyword">a</span> <span class="hljs-built_in">line</span>)<br></code></pre></td></tr></table></figure>
-
+<h1 id="增"><a href="#增" class="headerlink" title="增"></a>增</h1>
+<pre><code class="language-vim">a/A (append)
+i/I (insert)
+o/O (open a line)
+</code></pre>
 <p>a 会在当前字母的后面插入</p>
 <p>i 会在当前字母的前面插入</p>
 <p>o 会打开一个新行</p>
 <p>A 在行末添加</p>
 <p>I 在行首插入</p>
 <p>O 在当前行的上方插入</p>
-<h1 id="删除"><a href="#删除" class="headerlink" title="删除"></a>删除</h1><figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs vim">d (<span class="hljs-keyword">delete</span>)<br>dw (del word)<br>dd (del <span class="hljs-built_in">line</span>)<br><span class="hljs-keyword">x</span> (删除一个字符)<br>diw (del inner word) 删除不包含空格的单词<br>daw (del around word)<br>ctrl + h 删除上一个字符<br>ctrl + <span class="hljs-keyword">w</span> 删除上一个单词<br>ctrl + <span class="hljs-keyword">u</span> 删除当前行<br></code></pre></td></tr></table></figure>
-
+<h1 id="删除"><a href="#删除" class="headerlink" title="删除"></a>删除</h1>
+<pre><code class="language-vim">d (delete)
+dw (del word)
+dd (del line)
+x (删除一个字符)
+diw (del inner word) 删除不包含空格的单词
+daw (del around word)
+ctrl + h 删除上一个字符
+ctrl + w 删除上一个单词
+ctrl + u 删除当前行
+</code></pre>
 <p>d,x 都可以搭配数字执行多次</p>
 <ul>
-<li><p>2dd&#x2F;2x 删除两行&#x2F;删除两个字符</p>
+<li>
+<p>2dd/2x 删除两行/删除两个字符</p>
 </li>
-<li><p>dt] del to ], 删除到 ] 的所有内容</p>
+<li>
+<p>dt] del to ], 删除到 ] 的所有内容</p>
 </li>
-<li><p>d0&#x2F;d&amp; 快速删除行首和行尾</p>
+<li>
+<p>d0/d&amp; 快速删除行首和行尾</p>
 </li>
 </ul>
-<h1 id="改"><a href="#改" class="headerlink" title="改"></a>改</h1><ul>
-<li>r  replace </li>
+<h1 id="改"><a href="#改" class="headerlink" title="改"></a>改</h1>
+<ul>
+<li>r  replace</li>
 <li>c change</li>
 <li>s substitue</li>
 </ul>
 <p>normal 模式下使用 r 替换一个字符, s 替换并进入插入模式</p>
 <p>使用 c 配合文本对象, 可以进行快速修改</p>
-<figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs vim"><span class="hljs-keyword">c</span> (<span class="hljs-keyword">change</span>)<br>ciw (<span class="hljs-keyword">change</span> inner word) 自动删除单词并进入插入模式<br>ct) (chang <span class="hljs-keyword">to</span> ) )??  修改到右括号<br>ci<span class="hljs-comment">&quot; 删除双引号的内容并进入插入模式</span><br></code></pre></td></tr></table></figure>
+<pre><code class="language-vim">c (change)
+ciw (change inner word) 自动删除单词并进入插入模式
+ct) (chang to ) )??  修改到右括号
+ci&quot; 删除双引号的内容并进入插入模式
+</code></pre>
+<h1 id="查"><a href="#查" class="headerlink" title="查"></a>查</h1>
+<pre><code class="language-vim">f find
+fs 查找当前行一个出现的 s, 使用 ; 查找下一个
+/keyword 查找单词
+?keyword 向前查找
 
-<h1 id="查"><a href="#查" class="headerlink" title="查"></a>查</h1><figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs vim"><span class="hljs-keyword">f</span> <span class="hljs-keyword">find</span><br>fs 查找当前行一个出现的 s, 使用 ; 查找下一个<br>/keyword 查找单词<br>?keyword 向前查找<br><br></code></pre></td></tr></table></figure>
-
-<p>使用 n&#x2F;N 跳转到下一个或者上一个匹配</p>
-<h1 id="翻页-1"><a href="#翻页-1" class="headerlink" title="翻页"></a>翻页</h1><figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs vim">ctrl + <span class="hljs-keyword">f</span> (forward)<br>ctrl + <span class="hljs-keyword">u</span> (upward)<br></code></pre></td></tr></table></figure>
-
-
-
-<h1 id="粘贴复制"><a href="#粘贴复制" class="headerlink" title="粘贴复制"></a>粘贴复制</h1><figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs vim"><span class="hljs-keyword">y</span> <span class="hljs-keyword">yank</span><br><span class="hljs-keyword">p</span> paste<br></code></pre></td></tr></table></figure>
-
-<h1 id="分屏"><a href="#分屏" class="headerlink" title="分屏"></a>分屏</h1><figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs vim"><span class="hljs-keyword">vs</span> <span class="hljs-keyword">vertical</span> <span class="hljs-keyword">split</span><br><span class="hljs-keyword">sp</span> <span class="hljs-keyword">split</span><br></code></pre></td></tr></table></figure>
-
-<h1 id="搜索和替换"><a href="#搜索和替换" class="headerlink" title="搜索和替换"></a>搜索和替换</h1><figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs vim">% s/foo/bar/g<br></code></pre></td></tr></table></figure>
-
-<h1 id="其它常用命令"><a href="#其它常用命令" class="headerlink" title="其它常用命令"></a>其它常用命令</h1><h2 id="设置行号"><a href="#设置行号" class="headerlink" title="设置行号"></a>设置行号</h2><p><code>:set nu</code></p>
-<h1 id="visual-模式"><a href="#visual-模式" class="headerlink" title="visual 模式"></a>visual 模式</h1><p>一般用来块状选择文本</p>
+</code></pre>
+<p>使用 n/N 跳转到下一个或者上一个匹配</p>
+<h1 id="翻页-1"><a href="#翻页-1" class="headerlink" title="翻页"></a>翻页</h1>
+<pre><code class="language-vim">ctrl + f (forward)
+ctrl + u (upward)
+</code></pre>
+<h1 id="粘贴复制"><a href="#粘贴复制" class="headerlink" title="粘贴复制"></a>粘贴复制</h1>
+<pre><code class="language-vim">y yank
+p paste
+</code></pre>
+<h1 id="分屏"><a href="#分屏" class="headerlink" title="分屏"></a>分屏</h1>
+<pre><code class="language-vim">vs vertical split
+sp split
+</code></pre>
+<h1 id="搜索和替换"><a href="#搜索和替换" class="headerlink" title="搜索和替换"></a>搜索和替换</h1>
+<pre><code class="language-vim">% s/foo/bar/g
+</code></pre>
+<h1 id="其它常用命令"><a href="#其它常用命令" class="headerlink" title="其它常用命令"></a>其它常用命令</h1>
+<h2 id="设置行号"><a href="#设置行号" class="headerlink" title="设置行号"></a>设置行号</h2>
+<p><code>:set nu</code></p>
+<h1 id="visual-模式"><a href="#visual-模式" class="headerlink" title="visual 模式"></a>visual 模式</h1>
+<p>一般用来块状选择文本</p>
 <p>normal 模式下使用 v 进入 visual 模式</p>
-<figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs vim">V  选中行<br>ctrl + v 进行块选择<br>viw 选中单词<br>vaw 选中单词带空格<br></code></pre></td></tr></table></figure>
-
-<h1 id="快速切换-insert-normal-模式"><a href="#快速切换-insert-normal-模式" class="headerlink" title="快速切换 insert normal 模式"></a>快速切换 insert normal 模式</h1><ul>
+<pre><code class="language-vim">V  选中行
+ctrl + v 进行块选择
+viw 选中单词
+vaw 选中单词带空格
+</code></pre>
+<h1 id="快速切换-insert-normal-模式"><a href="#快速切换-insert-normal-模式" class="headerlink" title="快速切换 insert normal 模式"></a>快速切换 insert normal 模式</h1>
+<ul>
 <li>ctrl + c (可能会中断插件) 或者 ctrl + [</li>
 <li>gi  快速跳转到最后一次编辑的地方并进入 insert 模式</li>
 </ul>
-<h1 id="多文件"><a href="#多文件" class="headerlink" title="多文件"></a>多文件</h1><h2 id="buffer-windows-tab"><a href="#buffer-windows-tab" class="headerlink" title="buffer windows tab"></a>buffer windows tab</h2><p>buffer 指打开的文件的一个内存缓冲区</p>
+<h1 id="多文件"><a href="#多文件" class="headerlink" title="多文件"></a>多文件</h1>
+<h2 id="buffer-windows-tab"><a href="#buffer-windows-tab" class="headerlink" title="buffer windows tab"></a>buffer windows tab</h2>
+<p>buffer 指打开的文件的一个内存缓冲区</p>
 <p>窗口是 buffer 可视化的分割区</p>
 <p>tab 是窗口的工作区</p>
-<h1 id="文本对象操作方式"><a href="#文本对象操作方式" class="headerlink" title="文本对象操作方式"></a>文本对象操作方式</h1><p><code>[number] &lt;command&gt; [text object]</code><br>&#96;[次数] &lt;命令 (delete change yank)&gt;[文本对象 (单词 w, 句子 s, 段落 p)]</p>
-<h1 id="复制粘贴和寄存器的使用"><a href="#复制粘贴和寄存器的使用" class="headerlink" title="复制粘贴和寄存器的使用"></a>复制粘贴和寄存器的使用</h1><p>Vim 里面剪切 (cut) 复制 (copy) 粘贴 (paste) 分别是 delete&#x2F;yank&#x2F;put</p>
-<h2 id="normal-模式"><a href="#normal-模式" class="headerlink" title="normal 模式"></a>normal 模式</h2><p>normal 模式下复制粘贴分别使用 y(yank) 和 p(put), 剪贴 d 和 p</p>
+<h1 id="文本对象操作方式"><a href="#文本对象操作方式" class="headerlink" title="文本对象操作方式"></a>文本对象操作方式</h1>
+<p><code>[number] &lt;command&gt; [text object]</code>
+`[次数] &lt;命令 (delete change yank)&gt;[文本对象 (单词 w, 句子 s, 段落 p)]</p>
+<h1 id="复制粘贴和寄存器的使用"><a href="#复制粘贴和寄存器的使用" class="headerlink" title="复制粘贴和寄存器的使用"></a>复制粘贴和寄存器的使用</h1>
+<p>Vim 里面剪切 (cut) 复制 (copy) 粘贴 (paste) 分别是 delete/yank/put</p>
+<h2 id="normal-模式"><a href="#normal-模式" class="headerlink" title="normal 模式"></a>normal 模式</h2>
+<p>normal 模式下复制粘贴分别使用 y(yank) 和 p(put), 剪贴 d 和 p</p>
 <p>可以使用 v(visual) 命令选中要复制的地方, 然后使用 p 粘贴</p>
 <p>配合文本对象使用:</br></p>
 <ul>
 <li>yiw 复制一个单词</li>
 <li>yy 复制一行</li>
 </ul>
-<h2 id="insert-模式下的复制粘贴"><a href="#insert-模式下的复制粘贴" class="headerlink" title="insert 模式下的复制粘贴"></a>insert 模式下的复制粘贴</h2><p>很多人会使用鼠标进行选中, 然后使用 <code>ctrl + v</code> 进行粘贴, 这里和其它编辑器差不多, 但是粘贴代码的时候会有个坑</p>
+<h2 id="insert-模式下的复制粘贴"><a href="#insert-模式下的复制粘贴" class="headerlink" title="insert 模式下的复制粘贴"></a>insert 模式下的复制粘贴</h2>
+<p>很多人会使用鼠标进行选中, 然后使用 <code>ctrl + v</code> 进行粘贴, 这里和其它编辑器差不多, 但是粘贴代码的时候会有个坑</p>
 <p>当设置了 autoindent, 粘贴代码时缩进会混乱</p>
 <p>这个时候需要使用 <code>set: paste</code> 和 <code>set: nopaste</code> 解决</p>
-<h2 id="寄存器"><a href="#寄存器" class="headerlink" title="寄存器"></a>寄存器</h2><p>Vim 操作的是寄存器, 不是系统剪贴板</p>
+<h2 id="寄存器"><a href="#寄存器" class="headerlink" title="寄存器"></a>寄存器</h2>
+<p>Vim 操作的是寄存器, 不是系统剪贴板</p>
 <p>默认我们使用 d 删除 或者 y 复制的内容都会放到这个 寄存器</p>
 <p>使用 x 删除一个字符放到寄存器, 然后使用 p 粘贴, 可以调换两个字符</p>
-<h3 id="指定寄存器"><a href="#指定寄存器" class="headerlink" title="指定寄存器"></a>指定寄存器</h3><p>通过 “{register}” 前缀可以指定寄存器, 不指定则默认使用无名寄存器</p>
+<h3 id="指定寄存器"><a href="#指定寄存器" class="headerlink" title="指定寄存器"></a>指定寄存器</h3>
+<p>通过 &quot;{register}&quot; 前缀可以指定寄存器, 不指定则默认使用无名寄存器</p>
 <p>比如, 使用 <code>&quot;ayiw</code> 复制一个单词到寄存器 a 中, <code>&quot;bdd</code> 删除当前行到寄存器 b 中</p>
 <p>Vim 中 <code>&quot;&quot;</code> 表示无名寄存器, 缺省使用. <code>&quot;&quot;p</code> 等同于 <code>p</code></p>
-<h3 id="其它一些寄存器"><a href="#其它一些寄存器" class="headerlink" title="其它一些寄存器"></a>其它一些寄存器</h3><p>复制专用寄存器 &#96;”0 使用 y 复制文本同时会被拷贝到复制寄存器 0</p>
-<p>系统剪贴板 “+ 可以在复制前加上 “+ 复制到系统剪贴板, 可以使用系统剪贴板粘贴到其它地方</p>
-<p><code>&quot;% 当前文件名, </code>“. 上次插入的文本</p>
-<h2 id="设置系统剪贴板为默认无名寄存器"><a href="#设置系统剪贴板为默认无名寄存器" class="headerlink" title="设置系统剪贴板为默认无名寄存器"></a>设置系统剪贴板为默认无名寄存器</h2><p><code>set clipboard=unnamed</code></p>
-<h1 id="vim-宏-macro"><a href="#vim-宏-macro" class="headerlink" title="vim 宏(macro)"></a>vim 宏(macro)</h1><h2 id="什么是宏"><a href="#什么是宏" class="headerlink" title="什么是宏"></a>什么是宏</h2><p>宏 是一系列命令的集合</p>
+<h3 id="其它一些寄存器"><a href="#其它一些寄存器" class="headerlink" title="其它一些寄存器"></a>其它一些寄存器</h3>
+<p>复制专用寄存器 `&quot;0 使用 y 复制文本同时会被拷贝到复制寄存器 0</p>
+<p>系统剪贴板 &quot;+ 可以在复制前加上 &quot;+ 复制到系统剪贴板, 可以使用系统剪贴板粘贴到其它地方</p>
+<p><code>&quot;% 当前文件名, </code>&quot;. 上次插入的文本</p>
+<h2 id="设置系统剪贴板为默认无名寄存器"><a href="#设置系统剪贴板为默认无名寄存器" class="headerlink" title="设置系统剪贴板为默认无名寄存器"></a>设置系统剪贴板为默认无名寄存器</h2>
+<p><code>set clipboard=unnamed</code></p>
+<h1 id="vim-宏macro"><a href="#vim-宏macro" class="headerlink" title="vim 宏(macro)"></a>vim 宏(macro)</h1>
+<h2 id="什么是宏"><a href="#什么是宏" class="headerlink" title="什么是宏"></a>什么是宏</h2>
+<p>宏 是一系列命令的集合</p>
 <p>我们可以使用宏 [录制] 一系列操作, 然后用于 [回放]</p>
-<h2 id="使用宏"><a href="#使用宏" class="headerlink" title="使用宏"></a>使用宏</h2><p>宏的使用分为录制和回放</p>
+<h2 id="使用宏"><a href="#使用宏" class="headerlink" title="使用宏"></a>使用宏</h2>
+<p>宏的使用分为录制和回放</p>
 <p>normal 模式下使用 q 来录制, 同时也是 q 来结束录制</p>
 <p>使用 q{register} 选择要保存的寄存器, 把录制的命令保存其中</p>
 <p>使用 @{register} 回放寄存器中保存的一系列命令</p>
-<h1 id="vim-中的补全"><a href="#vim-中的补全" class="headerlink" title="vim 中的补全"></a>vim 中的补全</h1><p>使用 ctrl + n 和 ctrl + p 补全单词</p>
+<h1 id="vim-中的补全"><a href="#vim-中的补全" class="headerlink" title="vim 中的补全"></a>vim 中的补全</h1>
+<p>使用 ctrl + n 和 ctrl + p 补全单词</p>
 <p>使用 ctrl + x 和 ctrl + f 补全文件名</p>
 <p>使用 ctrl + x  ctrl + o 补全代码, 需要开启文件类型检查, 安装插件</p>
-<p>使用 ctrl + xf 补全文件路径 </p>
-<h1 id="vim-换色"><a href="#vim-换色" class="headerlink" title="vim 换色"></a>vim 换色</h1><p>使用 :colorscheme 显示当前的主题配色, 默认 default</p>
+<p>使用 ctrl + xf 补全文件路径</p>
+<h1 id="vim-换色"><a href="#vim-换色" class="headerlink" title="vim 换色"></a>vim 换色</h1>
+<p>使用 :colorscheme 显示当前的主题配色, 默认 default</p>
 <p>使用 :colorscheme &lt;ctrl + d&gt; 可以显示所有的配色</p>
 <p>使用 :colorscheme 配色名可以修改配色</p>
-<h1 id="vim-配置"><a href="#vim-配置" class="headerlink" title="vim 配置"></a>vim 配置</h1><p>配置文件 ~&#x2F;.vimrc, 常用设置</p>
-<h1 id="idea-和-vscode-输入法自动切换"><a href="#idea-和-vscode-输入法自动切换" class="headerlink" title="idea 和 vscode 输入法自动切换"></a>idea 和 vscode 输入法自动切换</h1><h2 id="idea"><a href="#idea" class="headerlink" title="idea"></a>idea</h2><p>使用  <a target="_blank" rel="noopener" href="https://github.com/hadix-lin/ideavim_extension">ideavim_extension</a> </p>
-<h2 id="vscode"><a href="#vscode" class="headerlink" title="vscode"></a>vscode</h2><p>使用 <a target="_blank" rel="noopener" href="https://github.com/daipeihust/im-select#installation">im-select</a></p>
+<h1 id="vim-配置"><a href="#vim-配置" class="headerlink" title="vim 配置"></a>vim 配置</h1>
+<p>配置文件 ~/.vimrc, 常用设置</p>
+<h1 id="idea-和-vscode-输入法自动切换"><a href="#idea-和-vscode-输入法自动切换" class="headerlink" title="idea 和 vscode 输入法自动切换"></a>idea 和 vscode 输入法自动切换</h1>
+<h2 id="idea"><a href="#idea" class="headerlink" title="idea"></a>idea</h2>
+<p>使用  <a href="https://github.com/hadix-lin/ideavim_extension" target="_blank" rel="noopener">ideavim_extension</a></p>
+<h2 id="vscode"><a href="#vscode" class="headerlink" title="vscode"></a>vscode</h2>
+<p>使用 <a href="https://github.com/daipeihust/im-select#installation" target="_blank" rel="noopener">im-select</a></p>
 <p>配置 vscode , 在 setting.json 中添加</p>
-<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-attr">&quot;vim.autoSwitchInputMethod.enable&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-keyword">true</span><span class="hljs-punctuation">,</span><br><span class="hljs-attr">&quot;vim.autoSwitchInputMethod.defaultIM&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;com.apple.keylayout.ABC&quot;</span><span class="hljs-punctuation">,</span><br><span class="hljs-attr">&quot;vim.autoSwitchInputMethod.obtainIMCmd&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/usr/local/bin/im-select&quot;</span><span class="hljs-punctuation">,</span><br><span class="hljs-attr">&quot;vim.autoSwitchInputMethod.switchIMCmd&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/usr/local/bin/im-select &#123;im&#125;&quot;</span><br></code></pre></td></tr></table></figure>
-
-
-              
-            </div>
-            <hr/>
-            <div>
-              <div class="post-metas my-3">
-  
-  
-    <div class="post-meta">
-      <i class="iconfont icon-tags"></i>
-      
-        <a href="/tags/vim/">#vim</a>
-      
-    </div>
-  
-</div>
-
-
-              
-
-              
-                <div class="post-prevnext my-3">
-                  <article class="post-prev col-6">
-                    
-                    
-                      <a href="/2019/07/09/%E6%B4%92%E5%AE%B6%E7%9A%84%E5%91%BD%E4%BB%A4%E8%A1%8C/" title="洒家的命令行">
-                        <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">洒家的命令行</span>
-                        <span class="visible-mobile">上一篇</span>
-                      </a>
-                    
-                  </article>
-                  <article class="post-next col-6">
-                    
-                    
-                      <a href="/2019/04/12/%E6%AD%BB%E5%B0%8F%E5%AD%A9/" title="死小孩">
-                        <span class="hidden-mobile">死小孩</span>
-                        <span class="visible-mobile">下一篇</span>
-                        <i class="iconfont icon-arrowright"></i>
-                      </a>
-                    
-                  </article>
-                </div>
-              
-            </div>
-
-            
-          </article>
-        </div>
-      </div>
-    </div>
-
-    <div class="side-col d-none d-lg-block col-lg-2">
-      
-  <aside class="sidebar" style="margin-left: -1rem">
-    <div id="toc">
-  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目录</p>
-  <div class="toc-body" id="toc-body"></div>
-</div>
-
-
-
-  </aside>
-
-
-    </div>
-  </div>
-</div>
-
-
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-
-
-
-    
-
-    
-      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-      </a>
-    
-
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-    
-
-    
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-  
-    <div class="footer-content">
-      遇事不决,可问春风~
-    </div>
-  
-  
-  
-  
-</div>
-
-  </footer>
-
-  <!-- Scripts -->
-  
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
-
-
-
-
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.0/tocbot.min.js', function() {
-    var toc = jQuery('#toc');
-    if (toc.length === 0 || !window.tocbot) { return; }
-    var boardCtn = jQuery('#board-ctn');
-    var boardTop = boardCtn.offset().top;
-
-    window.tocbot.init({
-      tocSelector     : '#toc-body',
-      contentSelector : '.markdown-body',
-      headingSelector : CONFIG.toc.headingSelector || 'h1,h2,h3,h4,h5,h6',
-      linkClass       : 'tocbot-link',
-      activeLinkClass : 'tocbot-active-link',
-      listClass       : 'tocbot-list',
-      isCollapsedClass: 'tocbot-is-collapsed',
-      collapsibleClass: 'tocbot-is-collapsible',
-      collapseDepth   : CONFIG.toc.collapseDepth || 0,
-      scrollSmooth    : true,
-      headingsOffset  : -boardTop
-    });
-    if (toc.find('.toc-list-item').length > 0) {
-      toc.css('visibility', 'visible');
+<pre><code class="language-json">    &quot;vim.autoSwitchInputMethod.enable&quot;: true,
+    &quot;vim.autoSwitchInputMethod.defaultIM&quot;: &quot;com.apple.keylayout.ABC&quot;,
+    &quot;vim.autoSwitchInputMethod.obtainIMCmd&quot;: &quot;/usr/local/bin/im-select&quot;,
+    &quot;vim.autoSwitchInputMethod.switchIMCmd&quot;: &quot;/usr/local/bin/im-select {im}&quot;
+</code></pre>
+</div><div class="article-meta" id="bottom"><div class="new-meta-box"><div class="new-meta-item date" itemprop="dateModified" datetime="2019-06-26T07:14:36.000Z"><a class="notlink"><i class="fa-solid fa-edit fa-fw" aria-hidden="true"></i><p>更新于：2019年6月26日</p></a></div><div class="new-meta-item meta-tags"><a class="tag" href="/tags/vim/" rel="nofollow"><i class="fa-solid fa-hashtag fa-fw" aria-hidden="true"></i><p>vim</p></a></div><span hidden itemprop="keywords">vim</span></div></div><div class="prev-next"><a class="prev" href="/2019/07/09/%E6%B4%92%E5%AE%B6%E7%9A%84%E5%91%BD%E4%BB%A4%E8%A1%8C/"><p class="title"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i>洒家的命令行</p><p class="content">先装个 zsh 再改个主题</p></a><a class="next" href="/2019/04/12/%E6%AD%BB%E5%B0%8F%E5%AD%A9/"><p class="title">死小孩<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></p><p class="content">如果只用一個字來形容的話 怂 如果再加一个字的话 贱 没什么追求 喜欢漂亮女孩子 但是没胆子追 羡慕人家过的光鲜亮丽 但懒得努力 有难过的事情 就想办法忘掉 自己说人生的理想就是混吃等死 因为太孤单了…</p></a></div></article></div><aside id="l_side" itemscope itemtype="http://schema.org/WPSideBar"><section class="widget recent desktop mobile shadow floatable blur pjax"><header><i class="fa-solid fa-clock fa-fw" aria-hidden="true"></i><span class="name">最近更新</span></header><div class="content"><widget class="widget-wrapper recent post-list"><div class="widget-body fs14"><a class="item title" href="/2023/04/14/%E8%A7%82%E5%BD%B1%E6%97%A5%E5%BF%97/"><span class="title">观影日志</span></a><a class="item title" href="/2022/06/27/%E9%94%85%E9%9C%9E%E5%AE%A2%E6%B8%B8%E8%AE%B0/"><span class="title">锅霞客游记</span></a><a class="item title" href="/2022/06/03/%E9%81%93%E6%B3%95%E8%87%AA%E7%84%B6-%E6%98%93%E7%BB%8F%E7%9E%A7%E4%B8%80%E7%9E%A7/"><span class="title">道法自然|易经瞧一瞧~</span></a><a class="item title" href="/2022/05/05/%E7%AC%91%E6%AD%BB%E6%88%91%E4%BA%86/"><span class="title">笑死我了...</span></a><a class="item title" href="/2022/03/12/tmux-handbook/"><span class="title">tmux_handbook</span></a><a class="item title" href="/2022/03/12/%E6%A2%A6%E6%B8%B8%E5%A4%A9%E5%A7%A5%E5%90%9F%E7%95%99%E5%88%AB/"><span class="title">梦游天姥吟留别</span></a><a class="item title" href="/2022/03/09/RSS%E4%B9%8B%E8%B7%AF/"><span class="title">RSS之路</span></a><a class="item title" href="/2021/01/07/%E6%B2%88%E9%98%B3%E4%BA%BA%E4%B8%BA%E4%BB%80%E4%B9%88%E5%96%9C%E6%AC%A2%E5%90%83%E7%83%A4%E9%B8%A1%E6%9E%B6/"><span class="title">沈阳人为什么爱烤鸡架</span></a><a class="item title" href="/2020/12/27/Mysql%20%E6%98%AF%E6%80%8E%E6%A0%B7%E8%BF%90%E8%A1%8C%E7%9A%84/"><span class="title">Mysql 是怎样运行的</span></a><a class="item title" href="/2020/08/14/%E4%B8%80%E9%94%AEzsh/"><span class="title">一键zsh</span></a></div></widget></div></section><div class="widget-sticky pjax"><section class="widget toc-wrapper toc desktop mobile shadow floatable blur" id="toc-div"><div class="content"><ol class="toc"></li><li class="toc-item toc-level-1"><a class="toc-link" href="#记个终端的"><span class="toc-number">1.</span> <span class="toc-text">记个终端的</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#词移动"><span class="toc-number">2.</span> <span class="toc-text">词移动</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#w"><span class="toc-number">2.1.</span> <span class="toc-text">w</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#b"><span class="toc-number">2.2.</span> <span class="toc-text">b</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#e-ge"><span class="toc-number">2.3.</span> <span class="toc-text">e, ge</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#移动到行首或行尾"><span class="toc-number">3.</span> <span class="toc-text">移动到行首或行尾</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#移动到一个指定的字符"><span class="toc-number">4.</span> <span class="toc-text">移动到一个指定的字符</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#括号匹配"><span class="toc-number">5.</span> <span class="toc-text">括号匹配</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#移动到指定的行"><span class="toc-number">6.</span> <span class="toc-text">移动到指定的行</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#滚屏"><span class="toc-number">7.</span> <span class="toc-text">滚屏</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#简单查找"><span class="toc-number">8.</span> <span class="toc-text">简单查找</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#历-史-记-录"><span class="toc-number">8.1.</span> <span class="toc-text">历 史 记 录</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#在-文-本-中-查-找-一-个-单-词"><span class="toc-number">8.2.</span> <span class="toc-text">在 文 本 中 查 找 一 个 单 词</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#查-找-整-个-单-词"><span class="toc-number">8.3.</span> <span class="toc-text">查 找 整 个 单 词</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#高-亮-匹-配"><span class="toc-number">8.4.</span> <span class="toc-text">高 亮 匹 配</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#使用标记"><span class="toc-number">9.</span> <span class="toc-text">使用标记</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#有-名-字-的-标-记"><span class="toc-number">9.1.</span> <span class="toc-text">有 名 字 的 标 记</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#快-捷-键"><span class="toc-number">10.</span> <span class="toc-text">快 捷 键</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#替-换-单-个-字-符"><span class="toc-number">11.</span> <span class="toc-text">替 换 单 个 字 符</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#可视模式"><span class="toc-number">12.</span> <span class="toc-text">可视模式</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#daw"><span class="toc-number">13.</span> <span class="toc-text">daw</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#编辑另一个文件"><span class="toc-number">14.</span> <span class="toc-text">编辑另一个文件</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#文件列表"><span class="toc-number">15.</span> <span class="toc-text">文件列表</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#从一个文件跳到另一个文件"><span class="toc-number">16.</span> <span class="toc-text">从一个文件跳到另一个文件</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#文件标记"><span class="toc-number">17.</span> <span class="toc-text">文件标记</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#分割窗口"><span class="toc-number">18.</span> <span class="toc-text">分割窗口</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#水平分割"><span class="toc-number">18.1.</span> <span class="toc-text">水平分割</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#垂直分割"><span class="toc-number">18.2.</span> <span class="toc-text">垂直分割</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#用另一个文件分割窗口"><span class="toc-number">18.3.</span> <span class="toc-text">用另一个文件分割窗口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#关-闭-窗-口"><span class="toc-number">18.4.</span> <span class="toc-text">关 闭 窗 口</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#关-闭-所-有-其-它-窗-口"><span class="toc-number">18.4.1.</span> <span class="toc-text">关 闭 所 有 其 它 窗 口</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#窗口大小"><span class="toc-number">18.5.</span> <span class="toc-text">窗口大小</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#窗-口-间-跳-转"><span class="toc-number">18.6.</span> <span class="toc-text">窗 口 间 跳 转</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#移动窗口"><span class="toc-number">18.7.</span> <span class="toc-text">移动窗口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#对所有窗口执行命令"><span class="toc-number">18.8.</span> <span class="toc-text">对所有窗口执行命令</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#用-vimdiff-显示文件差异"><span class="toc-number">19.</span> <span class="toc-text">用 vimdiff 显示文件差异</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#改变大小写"><span class="toc-number">20.</span> <span class="toc-text">改变大小写</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#单词替换"><span class="toc-number">21.</span> <span class="toc-text">单词替换</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#常用设置"><span class="toc-number">21.1.</span> <span class="toc-text">常用设置</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#移动"><span class="toc-number">22.</span> <span class="toc-text">移动</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#基于单词的移动"><span class="toc-number">22.1.</span> <span class="toc-text">基于单词的移动</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#行移动"><span class="toc-number">22.2.</span> <span class="toc-text">行移动</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#行间搜索移动"><span class="toc-number">22.3.</span> <span class="toc-text">行间搜索移动</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#单词移动"><span class="toc-number">22.4.</span> <span class="toc-text">单词移动</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#翻页"><span class="toc-number">22.5.</span> <span class="toc-text">翻页</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#增"><span class="toc-number">23.</span> <span class="toc-text">增</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#删除"><span class="toc-number">24.</span> <span class="toc-text">删除</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#改"><span class="toc-number">25.</span> <span class="toc-text">改</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#查"><span class="toc-number">26.</span> <span class="toc-text">查</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#翻页-1"><span class="toc-number">27.</span> <span class="toc-text">翻页</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#粘贴复制"><span class="toc-number">28.</span> <span class="toc-text">粘贴复制</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#分屏"><span class="toc-number">29.</span> <span class="toc-text">分屏</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#搜索和替换"><span class="toc-number">30.</span> <span class="toc-text">搜索和替换</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#其它常用命令"><span class="toc-number">31.</span> <span class="toc-text">其它常用命令</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#设置行号"><span class="toc-number">31.1.</span> <span class="toc-text">设置行号</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#visual-模式"><span class="toc-number">32.</span> <span class="toc-text">visual 模式</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#快速切换-insert-normal-模式"><span class="toc-number">33.</span> <span class="toc-text">快速切换 insert normal 模式</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#多文件"><span class="toc-number">34.</span> <span class="toc-text">多文件</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#buffer-windows-tab"><span class="toc-number">34.1.</span> <span class="toc-text">buffer windows tab</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#文本对象操作方式"><span class="toc-number">35.</span> <span class="toc-text">文本对象操作方式</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#复制粘贴和寄存器的使用"><span class="toc-number">36.</span> <span class="toc-text">复制粘贴和寄存器的使用</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#normal-模式"><span class="toc-number">36.1.</span> <span class="toc-text">normal 模式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#insert-模式下的复制粘贴"><span class="toc-number">36.2.</span> <span class="toc-text">insert 模式下的复制粘贴</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#寄存器"><span class="toc-number">36.3.</span> <span class="toc-text">寄存器</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#指定寄存器"><span class="toc-number">36.3.1.</span> <span class="toc-text">指定寄存器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#其它一些寄存器"><span class="toc-number">36.3.2.</span> <span class="toc-text">其它一些寄存器</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#设置系统剪贴板为默认无名寄存器"><span class="toc-number">36.4.</span> <span class="toc-text">设置系统剪贴板为默认无名寄存器</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#vim-宏macro"><span class="toc-number">37.</span> <span class="toc-text">vim 宏(macro)</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#什么是宏"><span class="toc-number">37.1.</span> <span class="toc-text">什么是宏</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#使用宏"><span class="toc-number">37.2.</span> <span class="toc-text">使用宏</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#vim-中的补全"><span class="toc-number">38.</span> <span class="toc-text">vim 中的补全</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#vim-换色"><span class="toc-number">39.</span> <span class="toc-text">vim 换色</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#vim-配置"><span class="toc-number">40.</span> <span class="toc-text">vim 配置</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#idea-和-vscode-输入法自动切换"><span class="toc-number">41.</span> <span class="toc-text">idea 和 vscode 输入法自动切换</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#idea"><span class="toc-number">41.1.</span> <span class="toc-text">idea</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#vscode"><span class="toc-number">41.2.</span> <span class="toc-text">vscode</span></a></li></ol></li></ol></div></section></div></aside><pjax><script>window.pdata={};pdata.ispage=true;pdata.commentPath="";pdata.commentPlaceholder="";pdata.commentConfig={};</script></pjax></div><footer class="footer clearfix" itemscope itemtype="http://schema.org/WPFooter"><br><br><br><div class="social-wrapper" itemprop="about" itemscope itemtype="http://schema.org/Thing"><a href="https://github.com/afret0" class="social flat-btn" target="_blank" rel="external nofollow noopener noreferrer" itemprop="url"><img alt="avatar" src="https://github.com/afret0.png" style="border-radius:120px"></a></div><div><p>博客内容遵循 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="external nofollow noopener noreferrer">署名-非商业性使用-相同方式共享 4.0 国际 (CC BY-NC-SA 4.0) 协议</a></p></div>本站使用 <a href="https://github.com/volantis-x/hexo-theme-volantis/#6.8.3" target="_blank" class="codename">Volantis</a> 作为主题<div class="copyright"><p><a href="/">Copyright © 2026 Afreto</a></p><p>遇事不决,可问春风~</p></div></footer><a id="s-top" class="fa-solid fa-arrow-up fa-fw" title="top"></a></div></div><div><script>volantis.css("/css/vendor/fontawesome/all.min.css");</script><script src="/js/app.js"></script><script>const rootElement=document.documentElement;
+const darkModeStorageKey="color-scheme";
+const rootElementDarkModeAttributeName="color-scheme";
+const setLS=(k,v)=>{localStorage.setItem(k,v);};
+const removeLS=(k)=>{localStorage.removeItem(k);};
+const getLS=(k)=>{return localStorage.getItem(k);};
+const getModeFromCSSMediaQuery=()=>{return window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";};
+const resetRootDarkModeAttributeAndLS=()=>{rootElement.removeAttribute(rootElementDarkModeAttributeName);removeLS(darkModeStorageKey);};
+const validColorModeKeys={dark:true,light:true};
+const applyCustomDarkModeSettings=(mode)=>{
+  const currentSetting=mode||getLS(darkModeStorageKey);
+  getCustomDarkMode();
+  if(currentSetting===getModeFromCSSMediaQuery()){resetRootDarkModeAttributeAndLS();}
+  else if(validColorModeKeys[currentSetting]){rootElement.setAttribute(rootElementDarkModeAttributeName,currentSetting);}
+  else{resetRootDarkModeAttributeAndLS();}
+};
+const invertDarkModeObj={dark:"light",light:"dark"};
+const getCustomDarkMode=()=>{
+  let currentSetting=getLS(darkModeStorageKey);
+  if(validColorModeKeys[currentSetting]){currentSetting=invertDarkModeObj[currentSetting];}
+  else if(currentSetting===null){currentSetting=invertDarkModeObj[getModeFromCSSMediaQuery()];}
+  else{return;}
+  if(currentSetting=="dark"){volantis.dark.mode="light";}else{volantis.dark.mode="dark";}
+};
+const toggleCustomDarkMode=()=>{
+  let currentSetting=getLS(darkModeStorageKey);
+  if(validColorModeKeys[currentSetting]){currentSetting=invertDarkModeObj[currentSetting];}
+  else if(currentSetting===null){currentSetting=invertDarkModeObj[getModeFromCSSMediaQuery()];}
+  else{return;}
+  setLS(darkModeStorageKey,currentSetting);
+  return currentSetting;
+};
+volantis.dark.toggle=()=>{
+  const mode=toggleCustomDarkMode();
+  applyCustomDarkModeSettings(mode);
+  volantis.dark.method.toggle.start();
+};
+function bindToggleButton(){
+  var btn=document.querySelectorAll("#wrapper .toggle-mode-btn,#rightmenu-wrapper .toggle-mode-btn");
+  btn.forEach(function(e){volantis.dom.$(e).on('click',volantis.dark.toggle);});
+}
+applyCustomDarkModeSettings();
+document.addEventListener("DOMContentLoaded",()=>{volantis.requestAnimationFrame(bindToggleButton);});
+volantis.pjax.push(bindToggleButton,"dark_bindToggleButton");
+const darkModelListeners={
+  dark:(mediaQueryList)=>{if(mediaQueryList.matches){volantis.dark.mode="dark";}volantis.dark.method.toggle.start();},
+  light:(mediaQueryList)=>{if(mediaQueryList.matches){volantis.dark.mode="light";}volantis.dark.method.toggle.start();}
+};
+window.matchMedia('(prefers-color-scheme: dark)').addListener(darkModelListeners.dark);
+window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListeners.light);
+</script><script defer src="/js/vendor/lazyload.min.js"></script><script>window.lazyLoadOptions={elements_selector:".lazyload",threshold:0};window.addEventListener("LazyLoad::Initialized",function(event){window.lazyLoadInstance=event.detail.instance;},false);document.addEventListener("DOMContentLoaded",function(){lazyLoadInstance.update();});</script><script>function pjax_scrollrebeal(){
+  ScrollReveal().reveal("#l_main .reveal",{distance:"32px",duration:"800",interval:"100",scale:"1",easing:"ease-out"});
+}
+function init_scrollrebeal(){
+  if(typeof ScrollReveal==="undefined"){volantis.js("/js/vendor/scrollreveal.min.js").then(pjax_scrollrebeal);}
+  else{pjax_scrollrebeal();}
+}
+document.addEventListener("DOMContentLoaded",init_scrollrebeal);
+volantis.pjax.push(init_scrollrebeal,"scrollreveal");
+</script><script>function listenSidebarTOC(){
+  const navItems=document.querySelectorAll(".toc li");
+  if(!navItems.length)return;
+  const targets=[];
+  Array.from(navItems).forEach((element)=>{
+    const link=element.querySelector(".toc-link");
+    const target=document.getElementById(
+      link.getAttribute("href")?decodeURI(link.getAttribute("href")).replace("#",""):link.getAttribute("toc-action")?.split("toc-")[1]
+    );
+    targets.push(target);
+    if(link.getAttribute("href")){
+      link.setAttribute("toc-action","toc-"+decodeURI(link.getAttribute("href")).replace("#",""));
+      link.removeAttribute("href");
     }
+    if(target&&target.id){
+      link.addEventListener("click",(event)=>{
+        event.preventDefault();
+        volantis.scroll.to(target,{addTop:5,observer:true});
+        history.pushState(null,document.title,"#"+target.id);
+      });
+    }
+    return target;
   });
-</script>
-
-
-  <script>
-  (function() {
-    var enableLang = CONFIG.code_language.enable && CONFIG.code_language.default;
-    var enableCopy = CONFIG.copy_btn;
-    if (!enableLang && !enableCopy) {
-      return;
+  function activateNavByIndex(target){
+    if(target.classList.contains("active-current"))return;
+    document.querySelectorAll(".toc .active").forEach((element)=>{
+      element.classList.remove("active","active-current");
+    });
+    target.classList.add("active","active-current");
+    let parent=target.parentNode;
+    while(!parent.matches(".toc")){
+      if(parent.matches("li"))parent.classList.add("active");
+      parent=parent.parentNode;
     }
-
-    function getBgClass(ele) {
-      return Fluid.utils.getBackgroundLightness(ele) >= 0 ? 'code-widget-light' : 'code-widget-dark';
-    }
-
-    var copyTmpl = '';
-    copyTmpl += '<div class="code-widget">';
-    copyTmpl += 'LANG';
-    copyTmpl += '</div>';
-    jQuery('.markdown-body pre').each(function() {
-      var $pre = jQuery(this);
-      if ($pre.find('code.mermaid').length > 0) {
-        return;
-      }
-      if ($pre.find('span.line').length > 0) {
-        return;
-      }
-
-      var lang = '';
-
-      if (enableLang) {
-        lang = CONFIG.code_language.default;
-        if ($pre[0].children.length > 0 && $pre[0].children[0].classList.length >= 2 && $pre.children().hasClass('hljs')) {
-          lang = $pre[0].children[0].classList[1];
-        } else if ($pre[0].getAttribute('data-language')) {
-          lang = $pre[0].getAttribute('data-language');
-        } else if ($pre.parent().hasClass('sourceCode') && $pre[0].children.length > 0 && $pre[0].children[0].classList.length >= 2) {
-          lang = $pre[0].children[0].classList[1];
-          $pre.parent().addClass('code-wrapper');
-        } else if ($pre.parent().hasClass('markdown-body') && $pre[0].classList.length === 0) {
-          $pre.wrap('<div class="code-wrapper"></div>');
+  }
+  volantis.activateNavIndex=0;
+  activateNavByIndex(navItems[volantis.activateNavIndex]);
+  if(targets[0]){
+    volantis.scroll.push(volantis.debounce(()=>{
+      if(targets[0].getBoundingClientRect().top>=0){
+        volantis.activateNavIndex=0;
+      }else if(targets[targets.length-1].getBoundingClientRect().top<0){
+        volantis.activateNavIndex=targets.length-1;
+      }else{
+        for(let index=0;index<targets.length;index++){
+          const target0=targets[index];
+          const target1=targets[(index+1)%targets.length];
+          if(target0.getBoundingClientRect().top<0&&target1.getBoundingClientRect().top>=0){
+            volantis.activateNavIndex=index;
+            break;
+          }
         }
-        lang = lang.toUpperCase().replace('NONE', CONFIG.code_language.default);
       }
-      $pre.append(copyTmpl.replace('LANG', lang).replace('code-widget">',
-        getBgClass($pre[0]) + (enableCopy ? ' code-widget copy-btn" data-clipboard-snippet><i class="iconfont icon-copy"></i>' : ' code-widget">')));
-
-      if (enableCopy) {
-        Fluid.utils.createScript('https://lib.baomitu.com/clipboard.js/2.0.10/clipboard.min.js', function() {
-          var clipboard = new window.ClipboardJS('.copy-btn', {
-            target: function(trigger) {
-              var nodes = trigger.parentNode.childNodes;
-              for (var i = 0; i < nodes.length; i++) {
-                if (nodes[i].tagName === 'CODE') {
-                  return nodes[i];
-                }
-              }
-            }
-          });
-          clipboard.on('success', function(e) {
-            e.clearSelection();
-            e.trigger.innerHTML = e.trigger.innerHTML.replace('icon-copy', 'icon-success');
-            setTimeout(function() {
-              e.trigger.innerHTML = e.trigger.innerHTML.replace('icon-success', 'icon-copy');
-            }, 2000);
-          });
-        });
-      }
-    });
-  })();
-</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
-    window.anchors.options = {
-      placement: CONFIG.anchorjs.placement,
-      visible  : CONFIG.anchorjs.visible
-    };
-    if (CONFIG.anchorjs.icon) {
-      window.anchors.options.icon = CONFIG.anchorjs.icon;
+      activateNavByIndex(navItems[volantis.activateNavIndex]);
+    }),"sidebar-toc");
+  }
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  volantis.requestAnimationFrame(listenSidebarTOC);
+});
+volantis.pjax.push(listenSidebarTOC,"listenSidebarTOC");
+</script><script>document.onreadystatechange=function(){
+  if(document.readyState=='complete'){
+    const {saveData,effectiveType}=navigator.connection||navigator.mozConnection||navigator.webkitConnection||{};
+    if(getComputedStyle(document.querySelector("#safearea"),null)["display"]=="none"||saveData||/2g/.test(effectiveType)){
+      document.querySelectorAll(".reveal").forEach(function(e){
+        e.style["opacity"]="1";
+      });
+      document.querySelector("#safearea").style["display"]="block";
     }
-    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
-    var res = [];
-    for (var item of el) {
-      res.push('.markdown-body > ' + item.trim());
-    }
-    if (CONFIG.anchorjs.placement === 'left') {
-      window.anchors.options.class = 'anchorjs-link-left';
-    }
-    window.anchors.add(res.join(', '));
-  });
-</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
-    Fluid.plugins.fancyBox();
-  });
-</script>
-
-
-  <script>Fluid.plugins.imageCaption();</script>
-
-  <script  src="/js/local-search.js" ></script>
-
-
-
-
-
-<!-- 主题的启动项，将它保持在最底部 -->
-<!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
-
-
-  
-
-  <noscript>
-    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
-  </noscript>
-</body>
-</html>
+  }
+};
+</script><script>async function loadSearchScript(){return volantis.js("/js/search/hexo.js");}
+function loadSearchService(){
+  loadSearchScript();
+  document.querySelectorAll(".input.u-search-input").forEach((e)=>{e.removeEventListener("focus",loadSearchService,false);});
+  document.querySelectorAll(".u-search-form").forEach((e)=>{e.addEventListener("submit",(event)=>{event.preventDefault();},false);});
+}
+function OpenSearch(s){
+  if(typeof SearchService==='undefined'){loadSearchScript().then(()=>{SearchService.setQueryText(s);SearchService.search();});}
+  else{SearchService.setQueryText(s);SearchService.search();}
+}
+if(window.location.search&&/^\?s=/g.test(window.location.search)){
+  let queryText=decodeURI(window.location.search).replace(/\ /g,"-").replace(/^\?s=/g,"");
+  OpenSearch(queryText);
+}
+document.querySelectorAll(".input.u-search-input").forEach((e)=>{e.addEventListener("focus",loadSearchService,false);});
+</script><script>volantis.css("/css/vendor/hljs-github.min.css");volantis.css("/css/vendor/hljs-github-dark.min.css");volantis.js("/js/vendor/highlight.min.js").then(()=>{volantis.requestAnimationFrame(hljs.highlightAll)});function pjax_highlightjs_copyCode(){if(!(document.querySelector(".highlight .code pre")||document.querySelector(".article pre code"))){return;}VolantisApp.utilCopyCode(".highlight .code pre, .article pre code");}volantis.requestAnimationFrame(pjax_highlightjs_copyCode);</script></div></body></html>
