@@ -1,6 +1,8 @@
-.markdown-body img {
+.post-content .markdown-body figure img,
+.post-content .markdown-body img {
+  width: 900px;
   max-width: 100%;
-  width: auto;
-  height: 360px;
+  height: 500px;
   object-fit: contain;
+  box-shadow: none;
 }
