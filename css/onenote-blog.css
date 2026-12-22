@@ -1,4 +1,6 @@
 .markdown-body img {
   max-width: 100%;
-  height: auto;
+  width: auto;
+  height: 360px;
+  object-fit: contain;
 }
